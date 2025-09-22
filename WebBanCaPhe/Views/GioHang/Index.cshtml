@@ -1,0 +1,161 @@
+﻿@model IEnumerable<WebBanCaPhe.ViewModels.GioHangVM>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "_LayoutGioHang";
+
+    ViewBag.soLuongSPMua = Model.Count();
+    ViewBag.tongTien = Model.Sum(p => p.thanhTien);
+}
+
+@section BreadcrumbGioHang {
+    <!-- Breadcrumbs -->
+        <div class="checkout-container">
+            <ul class="breadcrumbs">
+                <li>
+                    <a href="~/" class="breadcrumbs__link">
+                        Trang chủ
+                        <img src="./assets/icons/arrow-right.svg" alt="" />
+                    </a>
+                </li>
+                <li>
+                    <a href="#!" class="breadcrumbs__link breadcrumbs__link--current">Giỏ hàng</a>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Hiển thị thông báo lỗi -->
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger" style="margin: 20px 0; padding: 15px; border-radius: 5px; background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb;">
+                <strong>Lỗi:</strong> @TempData["Error"]
+            </div>
+        }
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success" style="margin: 20px 0; padding: 15px; border-radius: 5px; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb;">
+                <strong>Thành công:</strong> @TempData["Success"]
+            </div>
+        }
+        @if (TempData["Warning"] != null)
+        {
+            <div class="alert alert-warning" style="margin: 20px 0; padding: 15px; border-radius: 5px; background-color: #fff3cd; color: #856404; border: 1px solid #ffeaa7;">
+                <strong>Cảnh báo:</strong> @TempData["Warning"]
+            </div>
+        }
+}
+
+@if (Model != null && Model.Any())
+{
+    @foreach(var item in Model)
+    {
+        <article class="cart-item">
+    <a>
+        @if (item.imageData != null)
+        {
+                var base64 = Convert.ToBase64String(item.imageData);
+                        <img src="data:image/*;base64,@base64" alt="@item.tenSanPham" class="cart-item__thumb"/>
+        }
+    </a>
+    <form asp-action="capNhapThanhTien" asp-controller="GioHang" asp-area=""
+            asp-route-maSanPham="@item.maSanPham"
+            asp-route-soLuong="@item.soLuong"
+            class="cart-item__content">
+        <div class="cart-item__content-left">
+            <h3 class="cart-item__title">
+                <a href="./product-detail.html">
+                @item.tenSanPham
+                </a>
+            </h3>
+            <p class="cart-item__price-wrap">
+            @item.donGia.ToString("N0") VNĐ | <span class="cart-item__status">Số lượng: @item.soLuong / @item.soLuongTon tồn kho</span>
+            </p>
+            <div class="cart-item__ctrl cart-item__ctrl--md-block">
+                <div>
+                    <div class="qty_container">
+                        <div class="qty-input">
+                            <button class="qty-count qty-count--minus" data-action="minus" type="button">-</button>
+                            <input class="product-qty" type="number" name="soLuong" min="0" max="@item.soLuongToiDa" value="@item.soLuong">
+                            <button class="qty-count qty-count--add" data-action="add" type="button">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cart-item__content-right">
+            <p class="cart-item__total-price">@item.thanhTien.ToString("N0") VNĐ</p>
+            <div class="cart-item__ctrl">
+                <button 
+                    class="cart-item__ctrl-btn">
+                    <img src="./assets/icons/heart-2.svg" alt="" />
+                    Save
+                </button>
+                <button
+                    class="cart-item__ctrl-btn js-toggle"
+                    toggle-target="#delete-confirm"
+                    type="button"
+                    data-maSanPham=@item.maSanPham
+                >
+                    <img src="./assets/icons/trash.svg" alt="" />
+                    Delete
+                </button>
+            </div>
+        </div>
+        </form>
+        </article>
+    }
+}
+else
+{
+    <div class="cart-empty" style="text-align: center; padding: 40px 20px; background-color: #f8f9fa; border-radius: 8px; margin: 20px 0;">
+        <h3 style="color: #6c757d; margin-bottom: 8px;">Giỏ hàng của bạn đang trống</h3>
+        <p style="color: #6c757d; margin-bottom: 20px;">Hãy thêm một số sản phẩm để tiếp tục mua sắm</p>
+    </div>
+}
+
+@section ShipBtn
+{
+    @if (Model != null && Model.Any() && ViewBag.tinhTrangDonHang != "Hủy đơn")
+    {
+        <a asp-action="Ship" asp-controller="GioHang" asp-area="" class="cart-info__next-btn btn btn--primary btn--rounded">
+            Điền địa chỉ giao hàng
+        </a>
+    }
+}
+
+<!-- Xác nhận xóa sp -->
+<div id="delete-confirm" class="modal modal--small hide">
+    <div class="modal__content">
+        <p class="modal__text">Bạn muốn xóa sp này?</p>
+        <div class="modal__bottom">
+            <button class="btn btn--small btn--outline modal__btn js-toggle" toggle-target="#delete-confirm">
+                Hủy
+            </button>
+             <form method="post" asp-action="xoaKhoiGioHang" asp-controller="GioHang" asp-area="">
+                 <input type="hidden" name="maSanPham" id="maSanPham"/>
+                 <button
+                     class="btn btn--small btn--danger btn--primary modal__btn btn--no-margin"
+                     type="submit"
+                 >
+                     Xóa
+                 </button>    
+             </form>
+        </div>
+    </div>
+    <div class="modal__overlay js-toggle" toggle-target="#delete-confirm"></div>
+</div>    
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const deleteButtons = document.querySelectorAll('[data-maSanPham]');
+        const hiddenInput = document.getElementById('maSanPham');
+        
+        deleteButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const maSanPham = this.getAttribute('data-maSanPham');
+                hiddenInput.value = maSanPham;
+            });
+        });
+    });
+</script>
+

@@ -1,0 +1,101 @@
+@model WebBanCaPhe.Areas.Admin.Models.DonHangAdminVM
+@{
+    Layout = "~/Areas/Admin/Views/_LayoutAdmin.cshtml";
+    ViewData["Title"] = "Details";
+    var chiTiet = ViewBag.ChiTiet as List<WebBanCaPhe.Areas.Admin.Models.DonHangChiTietAdminVM>;
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="cart-info">
+                <div class="cart-info__top">
+                    <h3 class="cart-info__heading">Chi tiết đơn hàng #@Model.MaDonHang</h3>
+                    <a asp-action="Index" class="btn btn--text">Quay lại</a>
+                </div>
+
+                <div class="cart-info__form">
+                    <div class="form__row">
+                        <div class="form__group">
+                            <label class="form__label--small">Khách hàng</label>
+                            <div class="form__input">@Model.TenKhachHang (@Model.Email)</div>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label--small">Ngày đặt</label>
+                            <div class="form__input">@(Model.NgayDatHang?.ToDateTime(TimeOnly.MinValue).ToString("dd/MM/yyyy"))</div>
+                        </div>
+                    </div>
+                    <div class="form__row">
+                        <div class="form__group">
+                            <label class="form__label--small">Tình trạng</label>
+                            <div class="form__input">@Model.TinhTrangDh</div>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label--small">Thanh toán</label>
+                            <div class="form__input">@(Model.TrangThaiThanhToan == true ? "Đã thanh toán" : "Chưa thanh toán")</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cart-info__list">
+                    @if (chiTiet != null && chiTiet.Any())
+                    {
+                        foreach (var sp in chiTiet)
+                        {
+                            <div class="cart-item">
+                                <div class="cart-item__content">
+                                    <div class="cart-item__content-left">
+                                        <div>
+                                            <div class="cart-item__title">@sp.TenSanPham</div>
+                                            <div class="cart-item__price-wrap">SL: @sp.SoLuong | Đơn giá: @(sp.DonGia ?? 0).ToString("N0") VNĐ</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-content" style="text-align:center; padding: 20px; color: var(--form-placeholder-color);">Không có chi tiết</div>
+                    }
+                </div>
+
+                <div class="cart-info__bottom" style="display:flex; justify-content:flex-end; gap:12px;">
+                    @{
+                        // Kiểm tra xem đơn hàng có thể hủy không
+                        bool coTheHuy = true;
+
+                        // Kiểm tra trạng thái đơn hàng
+                        if (Model.TinhTrangDh == "Đã giao" || Model.TinhTrangDh == "Hoàn thành" || Model.TinhTrangDh == "Hủy đơn")
+                        {
+                            coTheHuy = false;
+                        }
+                    }
+                    
+                    @if (coTheHuy)
+                    {
+                        <form method="post" asp-action="Huy" asp-route-id="@Model.MaDonHang" onsubmit="return confirm('Hủy đơn này?')">
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn--danger" type="submit">Hủy đơn</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="message message--success" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; max-width: 400px;">
+        <strong>Thành công:</strong> @TempData["SuccessMessage"]
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="message" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; max-width: 400px; border: 1px solid #ed4337; background: rgba(237, 67, 55, 0.2); color: #ed4337;">
+        <strong>Lỗi:</strong> @TempData["ErrorMessage"]
+    </div>
+}
+
+

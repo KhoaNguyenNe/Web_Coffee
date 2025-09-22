@@ -1,0 +1,91 @@
+﻿@model IEnumerable<WebBanCaPhe.ViewModels.SanPhamVM>
+
+@{
+    ViewData["Title"] = "TimKiem";
+    Layout = "_LayoutSanPham";
+}
+
+<h3 style="font-size: 2.0rem; font-weight: 500; margin-bottom: 10px"> Có <strong style="color:--bs-cyan">@Model.Count()</strong> sản phẩm mà bạn cần tìm</h3>
+<div class="row row-cols-5 row-cols-lg-2 row-cols-sm-1 g-3">
+    <!--Truyen cac san pham qua -->
+    @foreach (var item in Model)
+    {
+        @await Html.PartialAsync("_SanPhamCard", item)
+    }
+</div>
+@if (ViewBag.TotalPages > 1)
+{
+    <nav aria-label="Phân trang sản phẩm" class="mt-4">
+        <ul class="pagination justify-content-center" style="margin-top: 10px; margin-bottom: 10px">
+            @{
+                int currentPage = ViewBag.CurrentPage;
+                int totalPages = ViewBag.TotalPages;
+                string tenSanPham = ViewBag.TenSanPham as string;
+                string tenDanhMuc = ViewBag.TenDanhMuc as string;
+                string giaMin = ViewBag.GiaCanTim_Min as string;
+                string giaMax = ViewBag.GiaCanTim_Max as string;
+
+                // Nút Previous
+                if (currentPage > 1)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("TimKiem", "SanPham", new { area = "", tenSanPham = tenSanPham, tenDanhMuc = tenDanhMuc, giaCanTim_min = giaMin, giaCanTim_max = giaMax, page = currentPage - 1 })">
+                            <i class="fas fa-chevron-left"></i> Trước
+                        </a>
+                    </li>
+                }
+
+                // Hiển thị các trang
+                int startPage = Math.Max(1, currentPage - 2);
+                int endPage = Math.Min(totalPages, currentPage + 2);
+
+                if (startPage > 1)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("TimKiem", "SanPham", new { area = "", tenSanPham = tenSanPham, tenDanhMuc = tenDanhMuc, giaCanTim_min = giaMin, giaCanTim_max = giaMax, page = 1 })">1</a>
+                    </li>
+                    if (startPage > 2)
+                    {
+                        <li class="page-item disabled">
+                            <span class="page-link">...</span>
+                        </li>
+                    }
+                }
+
+                for (int i = startPage; i <= endPage; i++)
+                {
+                    <li class="page-item @(i == currentPage ? "active" : "")">
+                        <a class="page-link" href="@Url.Action("TimKiem", "SanPham", new { area = "", tenSanPham = tenSanPham, tenDanhMuc = tenDanhMuc, giaCanTim_min = giaMin, giaCanTim_max = giaMax, page = i })">@i</a>
+                    </li>
+                }
+
+                if (endPage < totalPages)
+                {
+                    if (endPage < totalPages - 1)
+                    {
+                        <li class="page-item disabled">
+                            <span class="page-link">...</span>
+                        </li>
+                    }
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("TimKiem", "SanPham", new { area = "", tenSanPham = tenSanPham, tenDanhMuc = tenDanhMuc, giaCanTim_min = giaMin, giaCanTim_max = giaMax, page = totalPages })">@totalPages</a>
+                    </li>
+                }
+
+                // Nút Next
+                if (currentPage < totalPages)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("TimKiem", "SanPham", new { area = "", tenSanPham = tenSanPham, tenDanhMuc = tenDanhMuc, giaCanTim_min = giaMin, giaCanTim_max = giaMax, page = currentPage + 1 })">
+                            Sau <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </li>
+                }
+            }
+        </ul>
+
+        <div class="text-center text-muted">
+            <small>Trang @ViewBag.CurrentPage / @ViewBag.TotalPages - Tổng @ViewBag.TotalItems sản phẩm</small>
+        </div>
+    </nav>
+}

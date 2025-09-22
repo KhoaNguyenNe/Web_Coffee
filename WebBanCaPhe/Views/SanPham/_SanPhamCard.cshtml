@@ -1,0 +1,37 @@
+﻿@model WebBanCaPhe.ViewModels.SanPhamVM
+
+@{
+    ViewData["Title"] = "_SanPhamCard";
+}
+
+<div class="col">
+    <article class="product-card">
+        <div class="product-card__img-wrap">
+            <a asp-action="ChiTietSanPham" asp-controller="SanPham" asp-area="" asp-route-maSanPham="@Model.maSP">
+            @if (Model.imageData != null)
+            {
+                var base64 = Convert.ToBase64String(Model.imageData);
+                <img src="data:image/*;base64,@base64" alt="@Model.tenSP" class="product-card__thumb"/>
+            }
+            else
+            {
+                <img src="~/assets/img/product/item-1.png" alt="" class="product-card__thumb" />
+            }
+            </a>
+            @* <button class="like-btn product-card__like-btn">
+                <img src="~/assets/icons/heart.svg" alt="" class="like-btn__icon icon" />
+                <img src="~/assets/icons/heart-red.svg" alt="" class="like-btn__icon--liked" />
+            </button> *@
+        </div>
+        <h3 class="product-card__title">
+                <a asp-action="ChiTietSanPham" asp-controller="SanPham" asp-area="" asp-route-maSanPham="@Model.maSP">@Model.tenSP</a>
+        </h3>
+        <p class="product-card__brand">@Model.tenDanhMucChuaSP</p>
+        <div class="product-card__row">
+                <span class="product-card__price">@Model.donGia.ToString("N0") VNĐ</span>
+            <img src="~/assets/icons/star.svg" alt="" class="product-card__star" />
+            <span class="product-card__score">@Model.danhGia</span>
+        </div>
+    </article>
+</div>
+

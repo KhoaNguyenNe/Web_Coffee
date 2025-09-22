@@ -1,0 +1,178 @@
+﻿@model WebBanCaPhe.ViewModels.ChiTietSanPhamVM
+
+@{
+	ViewData["Title"] = "ChiTietSanPham";
+}
+
+<!-- MAIN -->
+<main class="product-page">
+	<div class="container">
+		<!-- Search bar -->
+		<div class="product-container">
+			<form asp-action="TimKiem" asp-controller="SanPham" asp-area="" method="post">
+				<div class="search-bar d-md-flex">
+					<input type="text" name="tenSanPham" id="" placeholder="Search for item" class="search-bar__input" />
+					<button class="search-bar__submit">
+						<img src="~/assets/icons/search.svg" alt="" class="search-bar__icon icon" />
+					</button>
+				</div>    
+			</form>
+		</div>
+
+		<!-- Breadcrumbs -->
+		<div class="product-container">
+			<ul class="breadcrumbs">
+				<li>
+					<a href="~/" class="breadcrumbs__link">
+						Trang chủ
+						<img src="~/assets/icons/arrow-right.svg" alt="" />
+					</a>
+				</li>
+				<li>
+					<a asp-action="TimKiem" asp-controller="SanPham" asp-area="" asp-route-tenDanhMuc="@Model.sanPham.tenDanhMucChuaSP" class="breadcrumbs__link">
+						@Model.sanPham.tenDanhMucChuaSP
+						<img src="~/assets/icons/arrow-right.svg" alt="" />
+					</a>
+				</li>
+				<li>
+					<a href="#!" class="breadcrumbs__link breadcrumbs__link--current">@Model.sanPham.tenSP</a>
+				</li>
+			</ul>
+		</div>
+
+		<!-- Product info -->
+		<div class="product-container prod-info-content">
+			<div class="row">
+				<div class="col-5 col-xl-6 col-lg-12">
+					<div class="prod-preview">
+						<div class="prod-preview__list">
+							<div class="prod-preview__item">
+								@if (Model.sanPham.imageData != null)
+								{
+									var base64 = Convert.ToBase64String(Model.sanPham.imageData);
+										<img
+										src="data:image/*;base64,@base64"
+										alt=""
+										class="prod-preview__img"
+										/>
+								}
+							</div>
+						</div>
+						<div class="prod-preview__thumbs">
+							@if (Model.sanPham.imageData != null)
+							{
+								var base64 = Convert.ToBase64String(Model.sanPham.imageData);
+									<img
+									src="data:image/*;base64,@base64"
+									alt=""
+									class="prod-preview__thumb-img prod-preview__thumb-img--current"
+									/>
+							}
+						</div>
+					</div>
+				</div>
+				<div class="col-7 col-xl-6 col-lg-12">
+							<form asp-action="themVaoGioHang" asp-controller="GioHang" asp-area="" asp-route-maSanPham="@Model.sanPham.maSP" class="form">
+								<section class="prod-info">
+									<h1 class="prod-info__heading">
+								@Model.sanPham.tenDanhMucChuaSP - @Model.sanPham.tenSP
+									</h1>
+									<div class="row">
+										<div class="col-5 col-xxl-6 col-xl-12">
+											<div class="prod-prop">
+												<img src="~/assets/icons/star.svg" alt="" class="prod-prop__icon" />
+												<h4 class="prod-prop__title">@Model.sanPham.danhGia</h4>
+											</div>
+											<label for="" class="form__label prod-info__label">Số lượng</label>
+											<div class="qty_container">
+											   <div class="qty-input">
+													<button class="qty-count qty-count--minus" data-action="minus" type="button">-</button>
+													<!-- Truyền input vào hàm themVaoGioHang -->
+													@{
+														int value = 10;
+														if(Model.soLuongTon < 10) 
+															value = Model.soLuongTon;
+													}
+													<input class="product-qty" type="number" name="soLuong" min="0" max="@value" value="1">
+													<button class="qty-count qty-count--add" data-action="add" type="button">+</button>
+												</div>
+											</div>
+										</div>
+										<div class="col-7 col-xxl-6 col-xl-12">
+											<div class="prod-props">
+												<div class="prod-prop">
+													<img
+														src="~/assets/icons/document.svg"
+														alt=""
+														class="prod-prop__icon icon"
+													/>
+													<h4 class="prod-prop__title">@Model.moTaNgan</h4>
+												</div>
+												<div class="prod-prop">
+													<img
+														src="~/assets/icons/bag.svg"
+														alt=""
+														class="prod-prop__icon icon"
+													/>
+													<h4 class="prod-prop__title">Số lượng tồn: @Model.soLuongTon</h4>
+												</div>
+												<div class="prod-info__card">
+													<div class="prod-info__row">
+														<span class="prod-info__price">Thành tiền</span>
+													</div>
+													<p class="prod-info__total-price">@Model.sanPham.donGia.ToString("N0") VNĐ</p>
+													<div class="prod-info__row">
+														<button class="btn btn--primary prod-info__add-to-cart">
+															Thêm vào giỏ hàng
+														</button>
+												
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</section>
+							</form>
+						</div>
+					</div>
+				</div>
+
+		<!-- Product content -->
+		<div class="product-container">
+			<div class="prod-tab js-tabs">
+				<ul class="prod-tab__list">
+					<li class="prod-tab__item prod-tab__item--current">Mô tả chi tiết</li>
+					<li class="prod-tab__item">Các sản phẩm tương tự</li>
+				</ul>
+				<div class="prod-tab__contents">
+					<div class="prod-tab__content prod-tab__content--current">
+						<div class="row">
+							<div class="col-8 col-xl-10 col-lg-12">
+								<div class="text-content prod-tab__text-content">
+									<h2>@Model.moTaChiTiet</h2>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="prod-tab__content">
+						<div class="prod-content">
+							<h2 class="prod-content__heading">Các sản phẩm tương tự</h2>
+							<div
+								class="row row-cols-6 row-cols-xl-4 row-cols-lg-3 row-cols-md-2 row-cols-sm-1 g-2"
+							>
+								@foreach (var item in Model.sanPhamCungDanhMuc)
+								{
+									@await Html.PartialAsync("_SanPhamCard", item)
+									;
+								}
+
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</main>

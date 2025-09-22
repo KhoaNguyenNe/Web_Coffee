@@ -1,0 +1,228 @@
+@using WebBanCaPhe.Helpers
+@model IEnumerable<WebBanCaPhe.Areas.Admin.Models.TaiKhoanVM>
+@{
+    Layout = "~/Areas/Admin/Views/_LayoutAdmin.cshtml";
+    ViewData["Title"] = "Index";
+    var searchParams = ViewBag.SearchParams as dynamic;
+    var vaiTros = ViewBag.VaiTros as List<WebBanCaPhe.Data.VaiTro>;
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="cart-info">
+                <div class="cart-info__top">
+                    <h3 class="cart-info__heading">Quản lý tài khoản</h3>
+                    <div class="d-flex" style="gap: 20px;">
+                        <!-- Tìm kiếm nhanh theo email -->
+                        <form method="get" asp-action="Search" class="d-flex">
+                            <div class="form__text-input" style="width: 250px;">
+                                <input type="text" name="email" class="form__input" 
+                                       placeholder="Tìm kiếm theo email...">
+                            </div>
+                            <button type="submit" class="btn btn--primary" style="margin-left: 10px; display: flex; align-items: center; justify-content: center; min-width: 40px; height: 48px;">
+                                Tìm kiếm
+                            </button>
+                        </form>
+                        <a asp-action="Create" class="btn btn--primary" style="display: flex; align-items: center; gap: 8px;">
+                            Thêm tài khoản
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Bộ lọc tìm kiếm -->
+                <div class="cart-info__form">
+                    <form method="get" class="form__row">
+                        <div class="form__group">
+                            <label for="email" class="form__label--small">Email</label>
+                            <div class="form__text-input">
+                                <input type="text" class="form__input" id="email" name="email" 
+                                       value="@searchParams?.email" placeholder="Nhập email...">
+                            </div>
+                        </div>
+                        <div class="form__group">
+                            <label for="tenNguoiDung" class="form__label--small">Tên người dùng</label>
+                            <div class="form__text-input">
+                                <input type="text" class="form__input" id="tenNguoiDung" name="tenNguoiDung" 
+                                       value="@searchParams?.tenNguoiDung" placeholder="Nhập tên...">
+                            </div>
+                        </div>
+                        <div class="form__group">
+                            <label for="maVaiTro" class="form__label--small">Vai trò</label>
+                            <div class="dropdown-wrapper">
+                                <select class="form__input dropdown-select" id="maVaiTro" name="maVaiTro">
+                                    <option value="">Tất cả</option>
+                                    @if (vaiTros != null)
+                                    {
+                                        @foreach (var vt in vaiTros)
+                                        {
+                                            <option value="@vt.MaVaiTro" 
+                                                    selected="@(searchParams?.maVaiTro == vt.MaVaiTro)">
+                                                @vt.TenVaiTro
+                                            </option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form__group">
+                            <label for="hieuLuc" class="form__label--small">Trạng thái</label>
+                            <div class="dropdown-wrapper">
+                                <select class="form__input dropdown-select" id="hieuLuc" name="hieuLuc">
+                                    <option value="">Tất cả</option>
+                                    <option value="true" selected="@(searchParams?.hieuLuc == true)">Hoạt động</option>
+                                    <option value="false" selected="@(searchParams?.hieuLuc == false)">Khóa</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form__group d-flex" style="align-items: flex-end; gap: 10px;">
+                            <button type="submit" class="btn btn--primary" style="display: flex; align-items: center; gap: 8px;">
+                                Tìm kiếm
+                            </button>
+                            <a asp-action="Index" class="btn btn--outline" style="display: flex; align-items: center; gap: 8px;">
+                                Làm mới
+                            </a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Bảng danh sách tài khoản -->
+                <div class="cart-info__list">
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <div class="cart-item">
+                                <div class="cart-item__content">
+                                    <div class="cart-item__content-left">
+                                        <div class="d-flex align-items-center" style="gap: 16px;">
+                                            @if (!string.IsNullOrEmpty(item.AvatarBase64))
+                                            {
+                                                <img src="data:image/jpeg;base64,@item.AvatarBase64" 
+                                                     class="cart-item__thumb" width="60" height="60" 
+                                                     alt="Avatar" style="border-radius: 50%; object-fit: cover;">
+                                            }
+                                            else
+                                            {
+                                                <div class="cart-item__thumb d-flex align-items-center justify-content-center" 
+                                                     style="width: 60px; height: 60px; border-radius: 50%; background: var(--cate-item-bg);">
+                                                   
+                                                </div>
+                                            }
+                                            <div>
+                                                <div class="cart-item__title">@item.TenNguoiDung</div>
+                                                <div class="cart-item__price-wrap">
+                                                    ID: @item.MaNguoiDung | @item.Email
+                                                </div>
+                                                <div class="cart-item__ctrl-wrap">
+                                                    @{ var roleColors = RoleStyleHelper.GetRoleColors(item.TenVaiTro); }
+                                                    <span class="form__tag" style="background: @roleColors.BackgroundRgba; color: @roleColors.TextColorHex; font-weight: 500;">@item.TenVaiTro</span>
+                                                    @if (item.HieuLuc == true)
+                                                    {
+                                                        <span class="form__tag" style="background: rgba(39, 243, 117, 0.2); color: #67b044;">Hoạt động</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="form__tag" style="background: rgba(237, 67, 55, 0.2); color: #ed4337;">Khóa</span>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="cart-item__content-right">
+                                        <div class="cart-item__ctrl" style="display: flex; gap: 8px; align-items: center;">
+                                            <a asp-action="Details" asp-route-id="@item.MaNguoiDung" 
+                                               class="btn btn--small btn--outline" title="Xem chi tiết" style="min-width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                                <span class="fas fa-eye">Xem chi tiết</span>
+                                            </a>
+                                            <a asp-action="Edit" asp-route-id="@item.MaNguoiDung" 
+                                               class="btn btn--small btn--primary" title="Chỉnh sửa" style="min-width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                                <span class="fas fa-edit">Chỉnh sửa</span>
+                                            </a>
+                                            <button 
+                                                    toggle-target="#taikhoan-xuly"
+                                                    type="button" class="btn btn--small @(item.HieuLuc == true ? "btn--danger" : "btn--primary") js-toggle" 
+                                                    title="@(item.HieuLuc == true ? "Khóa tài khoản" : "Kích hoạt tài khoản")"
+                                                    data-id="@item.MaNguoiDung"
+                                                    data-status="@(item.HieuLuc == true ? "khóa" : "kích hoạt")"
+                                                    style="min-width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                                @if(item.HieuLuc == true)
+                                                {
+                                                    <span class="fas fa-lock">Khóa tài khoản</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="fas fa-unlock">Kích hoạt tài khoản</span>
+                                                }
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-content" style="text-align: center; padding: 40px; color: var(--form-placeholder-color);">
+                            <br>Không có dữ liệu
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Thông báo -->
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="message message--success" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; max-width: 400px;">
+        <i class="fas fa-check-circle" style="margin-right: 8px;"></i>
+        <strong>Thành công:</strong> @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="message" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; max-width: 400px; border: 1px solid #ed4337; background: rgba(237, 67, 55, 0.2); color: #ed4337;">
+        <i class="fas fa-exclamation-circle" style="margin-right: 8px;"></i>
+        <strong>Lỗi:</strong> @TempData["ErrorMessage"]
+    </div>
+}
+
+<div id="taikhoan-xuly" class="modal modal--small hide">
+    <div class="modal__content">
+        <p class="modal__text" id="toggle-status-message">Bạn có chắc chắn muốn thay đổi trạng thái tài khoản này?</p>
+        <div class="modal__bottom">
+            <button class="btn btn--small btn--outline modal__btn js-toggle" toggle-target="#taikhoan-xuly">
+                Hủy
+            </button>
+            <form method="post" asp-action="ToggleStatus" id="toggle-status-form">
+                <input type="hidden" name="id" id="toggle-status-id"/>
+                <button class="btn btn--small btn--danger modal__btn btn--no-margin" type="submit">
+                    Xác nhận
+                </button>    
+            </form>
+        </div>
+    </div>
+    <div class="modal__overlay js-toggle" toggle-target="#taikhoan-xuly"></div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Xử lý click vào nút khóa/kích hoạt tài khoản
+    document.querySelectorAll('button[data-id]').forEach(function(button) {
+        button.addEventListener('click', function() {
+            var id = this.getAttribute('data-id');
+            var status = this.getAttribute('data-status');
+            
+            // Set ID vào form
+            document.getElementById('toggle-status-id').value = id;
+            
+            // Cập nhật message
+            var message = document.getElementById('toggle-status-message');
+            message.textContent = 'Bạn có chắc chắn muốn ' + status + ' tài khoản này?';
+        });
+    });
+});
+</script>

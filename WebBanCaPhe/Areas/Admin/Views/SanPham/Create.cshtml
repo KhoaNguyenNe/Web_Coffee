@@ -1,0 +1,101 @@
+@{
+    Layout = "~/Areas/Admin/Views/_LayoutSP.cshtml";
+    ViewData["Title"] = "Create";
+}
+
+@section BreadcrumbThemSP {
+    <!-- Breadcrumbs -->
+    <div class="checkout-container">
+        <ul class="breadcrumbs">
+            <li>
+                <a asp-area="Admin" asp-controller="Home" asp-action="Index" class="breadcrumbs__link">
+                    Admin
+                    <img src="~/assets/icons/arrow-right.svg" alt="" />
+                </a>
+            </li>
+            <li>
+                <a asp-area="Admin" asp-controller="SanPham" asp-action="Index" class="breadcrumbs__link">
+                    Sản phẩm
+                    <img src="~/assets/icons/arrow-right.svg" alt="" />
+                </a>
+            </li>
+            <li>
+                    <a href="#!" class="breadcrumbs__link breadcrumbs__link--current">Thêm mới</a>
+            </li>
+        </ul>
+    </div>
+}
+
+<section class="container home__container">
+    <h2 class="home__heading">Thêm sản phẩm</h2>
+
+    <form class="form" asp-area="Admin" asp-controller="SanPham" asp-action="Create" method="post" enctype="multipart/form-data">
+        <div class="form__row">
+            <div class="form__group">
+                <label class="form__label">Tên sản phẩm</label>
+                <div class="form__text-input">
+                    <input name="tenSP" class="form__input" placeholder="Nhập tên sản phẩm" />
+                </div>
+            </div>
+            <div class="form__group">
+                <label class="form__label">Đơn vị</label>
+                <div class="form__text-input">
+                    <input name="donVi" class="form__input" placeholder="Ví dụ: ly, gói" />
+                </div>
+            </div>
+        </div>
+
+        <div class="form__row">
+            <div class="form__group">
+                <label class="form__label">Đơn giá</label>
+                <div class="form__text-input">
+                    <input type="number" name="donGia" class="form__input" placeholder="0" />
+                </div>
+            </div>
+            <div class="form__group">
+                <label class="form__label">Danh mục</label>
+                <div class="form__text-input">
+                    <select name="maDanhMuc" class="form__input" asp-items="ViewBag.DanhMucItems">
+                        <option value="">-- Chọn danh mục --</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form__row">
+            <div class="form__group">
+                <label class="form__label">Ảnh sản phẩm</label>
+                <div class="">
+                    <input type="file" name="image" class="form__input" accept="image/*" />
+                </div>
+            </div>
+            <div class="form__group">
+                <label class="form__label">Số lượng tồn</label>
+                <div class="form__text-input">
+                    <input type="number" name="soLuongTon" class="form__input" placeholder="0" />
+                </div>
+            </div>
+        </div>
+
+        <div class="form__group">
+            <label class="form__label">Mô tả ngắn</label>
+            <div class="form__text-input">
+                <input name="moTaNgan" class="form__input" placeholder="Tối đa 100 ký tự" />
+            </div>
+        </div>
+
+        <div class="form__group">
+            <label class="form__label">Mô tả chi tiết</label>
+            <div class="form__text-area">
+                <textarea name="moTaChiTiet" class="form__text-area-input" rows="5" placeholder="Mô tả chi tiết về sản phẩm"></textarea>
+            </div>
+        </div>
+
+        <div class="form__group" style="display:flex; gap:10px; justify-content:flex-end;">
+            <a class="btn btn--outline" asp-area="Admin" asp-controller="SanPham" asp-action="Index">Hủy</a>
+            <button type="submit" class="btn btn--primary">Lưu</button>
+        </div>
+    </form>
+</section>
+
+

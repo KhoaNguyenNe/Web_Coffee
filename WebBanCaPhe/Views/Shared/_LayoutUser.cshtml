@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Web bán sản phẩm cà phê</title>
+
+        <!-- Favicon -->
+        <link rel="apple-touch-icon" sizes="76x76" href="~/assets/favicon/apple-touch-icon.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="~/assets/favicon/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="~/assets/favicon/favicon-16x16.png" />
+        <link rel="manifest" href="~/assets/favicon/site.webmanifest" />
+        <meta name="msapplication-TileColor" content="#da532c" />
+        <meta name="theme-color" content="#ffffff" />
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="~/assets/fonts/stylesheet.css" />
+
+        <!-- Styles -->
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="~/assets/css/main.css" asp-append-version="true" />
+
+        <!-- Scripts -->
+        <script src="~/lib/jquery/dist/jquery.min.js"></script>
+        <script src="~/assets/js/scripts.js" asp-append-version="true"></script>
+        <script>
+            // Trigger template-loaded event for JavaScript initialization
+            document.addEventListener('DOMContentLoaded', function() {
+                window.dispatchEvent(new Event('template-loaded'));
+            });
+        </script>
+    </head>
+
+    <body>
+    
+        @await Html.PartialAsync("_Header")
+
+        <!-- MAIN -->
+        <main class="container home">
+            @RenderBody()
+        </main>
+
+        @await Html.PartialAsync("_Footer")
+    </body>
+</html>
+
+

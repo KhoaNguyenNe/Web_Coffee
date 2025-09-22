@@ -1,0 +1,30 @@
+﻿@model IEnumerable<WebBanCaPhe.ViewModels.MenuDoanhMucVM>
+
+<div class="home__cate row row-cols-3 row-cols-md-1 g-2">
+    <!-- Category item -->
+    @foreach(var item in Model)
+    {
+        <div class="col">
+            <!-- asp-route-danhMuc sẽ chỉ định biến danhMuc để nhận id của Danh Mục lên url -->
+            <a asp-controller="SanPham" asp-action="Index" asp-area="" asp-route-maDanhMuc="@item.maDanhMuc">
+                <article class="cate-item">
+                    @if (item.imageData != null)
+                    {
+                        //Lưu dữ liệu hình ảnh được convert sang Base64
+                        var base64 = Convert.ToBase64String(item.imageData);
+                        <img src="data:image/*;base64,@base64" alt="@item.tenDanhMuc" class="cate-item__thumb"/>
+                    }
+                    else
+                    {
+                        <img src="~/assets/img/category-item/item-1.png" alt="" class="cate-item__thumb" />
+                    }
+                    <div class="cate-item__info">
+                        <h3 class="cate-item__title">@item.tenDanhMuc</h3>
+                        <p class="cate-item__desc">@item.moTa</p>
+                        <p class="cate-item__desc">Số lượng các sản phẩm: @item.soLuong</p>
+                    </div>
+                </article>
+            </a>
+        </div>
+    }
+</div>

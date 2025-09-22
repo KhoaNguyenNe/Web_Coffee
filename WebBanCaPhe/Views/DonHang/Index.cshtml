@@ -1,0 +1,62 @@
+﻿@model IEnumerable<WebBanCaPhe.ViewModels.HoaDonVM>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "_LayoutProfile";
+}
+
+<div class="col-12">
+    <h2 class="cart-info__heading">Đơn hàng</h2>
+    <p class="cart-info__desc profile__desc">
+        Các đơn hàng mà bạn đã đặt
+    </p>
+    <div class="row gy-md-2 row-cols-2 row-cols-lg-1">
+        @{
+            int index = 1;
+            
+        }
+        <!-- Thong tin don hang -->
+        @foreach(var item in Model)
+        {
+            <a asp-action="ChiTietDonHang" asp-area="" asp-route-maDonHang="@item.maDonHang">
+                <article class="payment-item payment-item--pointer">
+                    <div class="payment-item__content">
+                        <div class="payment-item__info">
+                            <h3 class="payment-item__title">Đơn hàng thứ @index</h3>
+                            <p class="payment-item__desc payment-item__desc--low">
+                                    Ngày lập đơn: @item.ngayLap
+                            </p>
+                            @{
+                                string trangThai = "Chưa thanh toán";
+                            }
+                            @if (@item.trangThaiTt)
+                            {
+                                trangThai = "Đã thanh toán";
+                                <p class="payment-item__desc payment-item__desc--low" style="color: #28a745;">
+                                    Trạng thái thanh toán: @trangThai
+                                </p>
+                            }
+                            else
+                            {
+                                    <p class="payment-item__desc payment-item__desc--low" style="color: red;">
+                                        Trạng thái thanh toán: @trangThai
+                                    </p>
+                            }
+                            @if (!string.IsNullOrEmpty(item.tinhTrangDH))
+                            {
+                                <p class="payment-item__desc payment-item__desc--low" style="color: #007bff;">
+                                    Tình trạng đơn hàng: @item.tinhTrangDH
+                                </p>
+                            } 
+                        </div>
+                        <span class="cart-info__checkbox payment-item__checkbox">
+                            <span class="payment-item__cost">@item.tongTien.ToString("N0") VNĐ</span>
+                        </span>
+                    </div>
+                </article>
+            </a>
+
+            index++;
+        }
+    </div>
+</div>
+

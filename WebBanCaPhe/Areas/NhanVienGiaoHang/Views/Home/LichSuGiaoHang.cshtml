@@ -1,0 +1,207 @@
+@model List<WebBanCaPhe.Areas.NhanVienGiaoHang.Models.LichSuGiaoHangVM>
+@{
+    ViewData["Title"] = "LichSuGiaoHang";
+    Layout = "~/Areas/NhanVienGiaoHang/Views/_LayoutNVGH.cshtml";
+}
+
+<div class="home ls-page">
+    <div class="container">
+        <div class="home__container">
+            <div class="home__heading">
+                <h1 class="home__title">Lịch sử giao hàng</h1>
+            </div>
+
+            <!-- Form tìm kiếm -->
+            <div>
+                <form method="get" asp-area="NhanVienGiaoHang" asp-controller="Home" asp-action="LichSuGiaoHang" class="filter__form">
+                    <!-- Hàng 1: Tìm kiếm và trạng thái -->
+                    <div class="form__row">
+                        <div class ="form__group">
+                            <div class="form__text-input">
+                                <input type="text" 
+                                       name="searchTerm" 
+                                       value="@ViewBag.SearchTerm" 
+                                       placeholder="Tìm kiếm theo tên khách hàng hoặc mã đơn hàng..."
+                                       class="form__input">
+                            </div>
+                        </div>
+                        
+                        <div class ="form__group">
+                            <div class="form__select-wrap">
+                            <select name="tinhTrang" class="form__select">
+                                <option value="">Tất cả trạng thái</option>
+                                    @if (ViewBag.TinhTrang == "Đang giao")
+                                    {
+                                        <option value="Đang giao" selected>Đang giao</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="Đang giao">Đang giao</option>
+                                    }
+                                    @if (ViewBag.TinhTrang == "Đã giao")
+                                    {
+                                        <option value="Đã giao" selected>Đã giao</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="Đã giao">Đã giao</option>
+                                    }
+                            </select>
+                        </div>
+                        </div>
+                        
+                    </div>
+
+                    <!-- Hàng 2: Lọc theo khoảng thời gian -->
+                    <div class="form__row">
+                        <div class="form__group">
+                            <label class="form__label">Từ ngày:</label>
+                            <div class="form__text-input">
+                                <input type="date" 
+                                       name="tuNgay" 
+                                       value="@ViewBag.TuNgay" 
+                                       class="form__input">
+                            </div>
+                        </div>
+                        
+                        <div class="form__group">
+                            <label class="form__label">Đến ngày:</label>
+                            <div class="form__text-input">
+                                <input type="date" 
+                                       name="denNgay" 
+                                       value="@ViewBag.DenNgay" 
+                                       class="form__input">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hàng 3: Lọc theo tháng/năm -->
+                    <div class="form__row">
+                        <div class="form__group">
+                            <label class="form__label">Tháng:</label>
+                            <div class="form__select-wrap">
+                                <select name="thang" class="form__select">
+                                    <option value="">Tất cả tháng</option>
+                                    @for (int i = 1; i <= 12; i++)
+                                    {
+                                        if (ViewBag.Thang != null && (int)ViewBag.Thang == i)
+                                        {
+                                            <option value="@i" selected>Tháng @i</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@i">Tháng @i</option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form__group">
+                            <label class="form__label">Năm:</label>
+                            <div class="form__select-wrap">
+                                <select name="nam" class="form__select">
+                                    <option value="">Tất cả năm</option>
+                                    @for (int year = DateTime.Now.Year; year >= DateTime.Now.Year - 5; year--)
+                                    {
+                                        if (ViewBag.Nam != null && (int)ViewBag.Nam == year)
+                                        {
+                                            <option value="@year" selected>@year</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@year">@year</option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hàng 4: Nút thao tác -->
+                    <div class="filter__footer">
+                        <button type="submit" class="filter__submit btn btn--primary">Tìm kiếm</button>
+                        <a asp-area="NhanVienGiaoHang" asp-controller="Home" asp-action="LichSuGiaoHang" class="filter__cancel btn btn--outline">Xóa bộ lọc</a>
+                    </div>
+                </form>
+            </div>
+
+            @if (Model != null && Model.Any())
+            {
+                <div class="cart-info">
+                    <div class="cart-info__list">
+                        @foreach (var donHang in Model)
+                        {
+                            <div class="cart-item">
+                                <div class="cart-item__content">
+                                    <div class="cart-item__content-left">
+                                        <h3 class="cart-item__title">Đơn hàng #@donHang.MaDonHang</h3>
+                                        <div class="cart-item__price-wrap">
+                                            <span class="cart-item__price">@donHang.TenKhachHang</span>
+                                            <span class="cart-item__status cart-item__status--@(donHang.TinhTrangDh?.ToLower().Replace(" ", "-"))">@donHang.TinhTrangDh</span>
+                                        </div>
+                                        
+                                        <div class="cart-item__desc">
+                                            <p><strong>Ngày đặt:</strong> @donHang.NgayDatHang?.ToString("dd/MM/yyyy")</p>
+                                            @if (donHang.NgayGiaoHang.HasValue)
+                                            {
+                                                <p><strong>Ngày giao:</strong> @donHang.NgayGiaoHang?.ToString("dd/MM/yyyy")</p>
+                                            }
+                                            <p><strong>Địa chỉ:</strong> @donHang.DiaChiGiaoHang</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="cart-item__content-right">
+                                        <div class="cart-item__total-price">
+                                            @donHang.TongTien.ToString("N0") VNĐ
+                                        </div>
+                                        
+                                        <div class="cart-item__ctrl">
+                                            <a asp-area="NhanVienGiaoHang" asp-controller="Home" asp-action="ChiTietDonHang" asp-route-id="@donHang.MaDonHang" 
+                                               class="btn btn--outline btn--small">Xem chi tiết</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="text-center">
+                    <div class="message">
+                        @if (!string.IsNullOrEmpty(ViewBag.SearchTerm) || !string.IsNullOrEmpty(ViewBag.TinhTrang) || 
+                             !string.IsNullOrEmpty(ViewBag.TuNgay) || !string.IsNullOrEmpty(ViewBag.DenNgay) || 
+                             ViewBag.Thang != null || ViewBag.Nam != null)
+                        {
+                            <p>Không tìm thấy đơn hàng nào phù hợp với tiêu chí tìm kiếm.</p>
+                        }
+                        else
+                        {
+                            <p>Chưa có lịch sử giao hàng nào.</p>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+.ls-page .filter {
+    position: static;
+    width: 100%;
+    right: auto;
+    top: auto;
+    padding: 20px;
+    border-radius: 20px;
+    background: var(--product-detail-bg);
+    margin-bottom: 20px;
+}
+
+.ls-page .cart-info {
+    margin-top: 20px;
+}
+</style>
+

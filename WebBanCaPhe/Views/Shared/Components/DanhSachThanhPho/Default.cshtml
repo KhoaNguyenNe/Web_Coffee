@@ -1,0 +1,13 @@
+﻿@model IEnumerable<WebBanCaPhe.ViewModels.ThanhPhoVM>
+@{
+    ViewData["Title"] = "Default";
+}
+
+<ul class="form__options-list">
+    @foreach (var item in Model)
+    {
+        <li class="form__option" data-city="@item.tenThanhPho" onclick="selectCity('@item.tenThanhPho')">@item.tenThanhPho</li>
+    }
+</ul>
+
+

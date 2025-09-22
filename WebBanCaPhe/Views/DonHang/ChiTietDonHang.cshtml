@@ -1,0 +1,66 @@
+﻿@model IEnumerable<WebBanCaPhe.ViewModels.GioHangVM>
+@{
+    Layout = "_LayoutGioHang";
+}
+
+@foreach (var item in Model)
+{
+    <article class="cart-item">
+        <a href="~/product-detail.html">
+            <img
+                src="~/assets/img/product/item-1.png"
+                alt=""
+                class="cart-item__thumb"
+            />
+        </a>
+        <form asp-action="capNhapThanhTien" asp-controller="GioHang" asp-area=""
+                asp-route-maSanPham="@item.maSanPham"
+                asp-route-soLuong="@item.soLuong"
+                class="cart-item__content">
+            <div class="cart-item__content-left">
+                <h3 class="cart-item__title">
+                    <a href="~/product-detail.html">
+                        @item.tenSanPham
+                    </a>
+                </h3>
+                <p class="cart-item__price-wrap">
+                    @item.donGia.ToString("N0") VNĐ | <span class="cart-item__status">Số lượng: @item.soLuong</span>
+                </p>
+            </div>
+            <div class="cart-item__content-right">
+                <p class="cart-item__total-price">@item.thanhTien.ToString("N0") VNĐ</p>
+                <div class="cart-item__ctrl">
+                    <button 
+                        class="cart-item__ctrl-btn">
+                        <img src="~/assets/icons/heart-2.svg" alt="" />
+                        Save
+                    </button>
+                    <button
+                        class="cart-item__ctrl-btn js-toggle"
+                        toggle-target="#delete-confirm"
+                        type="button"
+                        data-maSanPham=@item.maSanPham
+                    >
+                        <img src="~/assets/icons/trash.svg" alt="" />
+                        Delete
+                    </button>
+                </div> 
+            </div>
+        </form>
+    </article>
+}
+
+@section ShipBtn
+{
+    @if (Model != null && Model.Any() && 
+        ViewBag.tinhTrangDonHang != "Hủy đơn" && 
+        ViewBag.tinhTrangDonHang != "Đã giao" && 
+        ViewBag.tinhTrangDonHang != "Hoàn thành")
+    {
+        <a asp-action="Ship" asp-controller="GioHang" asp-area="" class="cart-info__next-btn btn btn--primary btn--rounded">
+            Điền địa chỉ giao hàng
+        </a>
+    }
+}
+
+

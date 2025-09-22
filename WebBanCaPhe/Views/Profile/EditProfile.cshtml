@@ -1,0 +1,129 @@
+﻿@model WebBanCaPhe.ViewModels.ProfileVM
+@{
+    ViewData["Title"] = "EditProfile";
+    Layout = "_LayoutProfile";
+}
+
+<div class="cart-info">
+    <div class="row gy-3">
+        <div class="col-12">
+            <h2 class="cart-info__heading">
+                <a asp-action="Index" asp-area="">
+                    <img
+                        src="~/assets/icons/arrow-left.svg"
+                        alt=""
+                        class="icon cart-info__back-arrow"
+                    />
+                </a>
+                Personal info
+            </h2>
+
+            <form asp-action="EditProfile" asp-area="" method="post" enctype="multipart/form-data" class="form form-card">
+                @Html.AntiForgeryToken()
+                <!-- Form row Avatar -->
+                <div class="form__row">
+                    <div class="form__group">
+                        <label asp-for="AvatarFile" class="form__label form-card__label"></label>
+                        <input asp-for="AvatarFile" type="file" accept="image/*" class="form__input" />
+                        <span asp-validation-for="AvatarFile" class="form__error"></span>
+                    </div>
+                </div>
+
+                <!-- Form row 1 -->
+                <div class="form__row">
+                    <div class="form__group">
+                        <label for="full-name" class="form__label form-card__label">
+                            Tên đầy đủ
+                        </label>
+                        <div class="form__text-input">
+                            <input
+                                type="text"
+                                id="full-name"
+                                placeholder="Tên đầy đủ"
+                                class="form__input"
+                                autofocus
+                                asp-for="tenNguoiDung"
+                            />
+                            <img
+                                src="~/assets/icons/form-error.svg"
+                                alt=""
+                                class="form__input-icon-error"
+                            />
+                        </div>
+                        <span class="form__error" asp-validation-for="tenNguoiDung"></span>
+                    </div>
+                    <div class="form__group">
+                        <label for="email-adress" class="form__label form-card__label">
+                            Địa chỉ email
+                        </label>
+                        <div class="form__text-input">
+                            <input
+                                type="text"
+                                id="email-adress"
+                                placeholder="Nhập email"
+                                class="form__input"
+                                asp-for="Email"
+                            />
+                            <img
+                                src="~/assets/icons/form-error.svg"
+                                alt=""
+                                class="form__input-icon-error"
+                            />
+                        </div>
+                        <span class="form__error" asp-validation-for="Email"></span>
+                    </div>
+                </div>
+
+                <!-- Form row 2 -->
+                <div class="form__row">
+                    <div class="form__group">
+                        <label for="phone-number" class="form__label form-card__label">
+                            Số điện thoại
+                        </label>
+                        <div class="form__text-input">
+                            <input
+                                type="text"
+                                id="phone-number"
+                                placeholder="Phone Number"
+                                class="form__input"
+                                asp-for="SoDienThoai"
+                            />
+                            <img
+                                src="~/assets/icons/form-error.svg"
+                                alt=""
+                                class="form__input-icon-error"
+                            />
+                        </div>
+                        <span class="form__error" asp-validation-for="SoDienThoai"></span>
+                    </div>
+                    <div class="form__group">
+                        <label for="passowrd" class="form__label form-card__label">
+                            Đổi mật khẩu
+                        </label>
+                        <div class="form__text-input">
+                            <input
+                                type="password"
+                                id="passowrd"
+                                placeholder="Password"
+                                class="form__input"
+                                asp-for="NewPassword"
+                            />
+                            <img
+                                src="~/assets/icons/form-error.svg"
+                                alt=""
+                                class="form__input-icon-error"
+                            />
+                        </div>
+                        <span class="form__error" asp-validation-for="NewPassword"></span>
+                    </div>
+                </div>
+
+                <div class="form-card__bottom">
+                    <a class="btn btn--text" asp-action="Index" asp-area="">Cancel</a>
+                    <button class="btn btn--primary btn--rounded">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

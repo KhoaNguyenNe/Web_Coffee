@@ -1,0 +1,99 @@
+﻿@model IEnumerable<WebBanCaPhe.ViewModels.SanPhamVM>
+
+@{
+    ViewData["Title"] = "Index";
+    //Chỉ định RenderBody() cua _LayoutSanPham là đây
+    Layout = "_LayoutSanPham";
+}
+
+@if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+{
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        @ViewBag.ErrorMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="row row-cols-5 row-cols-lg-2 row-cols-sm-1 g-3">
+    <!--Truyen cac san pham qua -->
+    @foreach (var item in Model)
+    {
+        @await Html.PartialAsync("_SanPhamCard", item)
+    }
+</div>
+
+@if (ViewBag.TotalPages > 1)
+{
+    <nav aria-label="Phân trang sản phẩm" class="mt-4">
+        <ul class="pagination justify-content-center" style="margin-top: 10px; margin-bottom: 10px">
+            @{
+                int currentPage = ViewBag.CurrentPage;
+                int totalPages = ViewBag.TotalPages;
+                int? maDanhMuc = ViewBag.MaDanhMuc;
+                
+                // Nút Previous
+                if (currentPage > 1)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("Index", "SanPham", new { area = "", maDanhMuc = maDanhMuc, page = currentPage - 1 })">
+                            Trước
+                        </a>
+                    </li>
+                }
+                
+                // Hiển thị các trang
+                int startPage = Math.Max(1, currentPage - 2);
+                int endPage = Math.Min(totalPages, currentPage + 2);
+                
+                if (startPage > 1)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("Index", "SanPham", new { area = "", maDanhMuc = maDanhMuc, page = 1 })">1</a>
+                    </li>
+                    if (startPage > 2)
+                    {
+                        <li class="page-item disabled">
+                            <span class="page-link">...</span>
+                        </li>
+                    }
+                }
+                
+                for (int i = startPage; i <= endPage; i++)
+                {
+                    <li class="page-item @(i == currentPage ? "active" : "")">
+                        <a class="page-link" href="@Url.Action("Index", "SanPham", new { area = "", maDanhMuc = maDanhMuc, page = i })">@i</a>
+                    </li>
+                }
+                
+                if (endPage < totalPages)
+                {
+                    if (endPage < totalPages - 1)
+                    {
+                        <li class="page-item disabled">
+                            <span class="page-link">...</span>
+                        </li>
+                    }
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("Index", "SanPham", new { area = "", maDanhMuc = maDanhMuc, page = totalPages })">@totalPages</a>
+                    </li>
+                }
+                
+                // Nút Next
+                if (currentPage < totalPages)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("Index", "SanPham", new { area = "", maDanhMuc = maDanhMuc, page = currentPage + 1 })">
+                            Sau
+                        </a>
+                    </li>
+                }
+            }
+        </ul>
+        
+        <div class="text-center text-muted">
+            <span>Trang @ViewBag.CurrentPage / @ViewBag.TotalPages - Tổng @ViewBag.TotalItems sản phẩm</span>
+        </div>
+    </nav>
+}
+

@@ -1,0 +1,11 @@
+@model WebBanCaPhe.ViewModels.AvatarVM
+@if (string.IsNullOrEmpty(Model.Base64))
+{
+    <img src="~/assets/img/CNTT.png" alt="user-avatar" class="@Model.ClassName" />
+}
+else
+{
+    <img src="data:image/*;base64,@Model.Base64" alt="user-avatar" class="@Model.ClassName" />
+}
+
+

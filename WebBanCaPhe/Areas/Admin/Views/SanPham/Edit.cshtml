@@ -1,0 +1,112 @@
+@model WebBanCaPhe.ViewModels.SanPhamVM
+@{
+    Layout = "~/Areas/Admin/Views/_LayoutSP.cshtml";
+    ViewData["Title"] = "Edit";
+}
+
+@section BreadcrumbSuaSP {
+        <!-- Breadcrumbs -->
+        <div class="checkout-container">
+            <ul class="breadcrumbs">
+                <li>
+                    <a asp-area="Admin" asp-controller="Home" asp-action="Index" class="breadcrumbs__link">
+                        Admin
+                        <img src="~/assets/icons/arrow-right.svg" alt="" />
+                    </a>
+                </li>
+                <li>
+                    <a asp-area="Admin" asp-controller="SanPham" asp-action="Index" class="breadcrumbs__link">
+                        Sản phẩm
+                        <img src="~/assets/icons/arrow-right.svg" alt="" />
+                    </a>
+                </li>
+                <li>
+                            <a href="#!" class="breadcrumbs__link breadcrumbs__link--current">Sửa sản phẩm có mã: @Model.maSP</a>
+                </li>
+            </ul>
+        </div>
+}
+
+
+<section class="container home__container">
+    <h2 class="home__heading">Sửa sản phẩm</h2>
+
+    <form class="form" asp-area="Admin" asp-controller="SanPham" asp-action="Edit" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="id" value="@Model.maSP" />
+
+        <div class="form__row">
+            <div class="form__group">
+                <label class="form__label">Tên sản phẩm</label>
+                <div class="form__text-input">
+                    <input name="tenSP" class="form__input" value="@Model.tenSP" />
+                </div>
+            </div>
+            <div class="form__group">
+                <label class="form__label">Đơn vị</label>
+                <div class="form__text-input">
+                    <input name="donVi" class="form__input" value="@Model.donVi" />
+                </div>
+            </div>
+        </div>
+
+        <div class="form__row">
+            <div class="form__group">
+                <label class="form__label">Đơn giá</label>
+                <div class="form__text-input">
+                    <input type="number" name="donGia" class="form__input" value="@Model.donGia" />
+                </div>
+            </div>
+            <div class="form__group">
+                <label class="form__label">Danh mục</label>
+                <div class="form__text-input">
+                    <select name="maDanhMuc" class="form__input" asp-items="ViewBag.DanhMucItems"></select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form__row">
+            <div class="form__group">
+                <label class="form__label">Ảnh (tải mới nếu muốn thay)</label>
+                <div>
+                    <input type="file" name="image" class="form__input" accept="image/*" />
+                </div>
+                @if (Model.imageData != null && Model.imageData.Length > 0)
+                {
+                    var base64 = Convert.ToBase64String(Model.imageData);
+                    <div style="margin-top: 10px;">
+                        <img src="data:image/*;base64,@base64" alt="@Model.tenSP" 
+                             style="max-width: 200px; max-height: 200px; width: auto; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);" />
+                        <p style="margin-top: 5px; font-size: 12px; color: #666;">Ảnh hiện tại</p>
+                    </div>
+                }
+            </div>
+            <div class="form__group">
+                <label class="form__label">Số lượng tồn</label>
+                <div class="form__text-input">
+                    <input type="number" name="soLuongTon" class="form__input" value="@ViewBag.soLuongTon" />
+                </div>
+            </div>
+        </div>
+
+        <div class="form__group">
+            <label class="form__label">Mô tả ngắn</label>
+            <div class="form__text-input">
+                <input name="moTaNgan" class="form__input" value="@ViewBag.moTaNgan" />
+            </div>
+        </div>
+
+        <div class="form__group">
+            <label class="form__label">Mô tả chi tiết</label>
+            <div class="form__text-area">
+                <textarea name="moTaChiTiet" class="form__text-area-input" rows="5">@ViewBag.moTaChiTiet</textarea>
+            </div>
+        </div>
+
+        <div class="form__group" style="display:flex; gap:10px; justify-content:flex-end;">
+            <a class="btn btn--outline" asp-area="Admin" asp-controller="SanPham" asp-action="Index">Hủy</a>
+            <button type="submit" class="btn btn--primary">Cập nhật</button>
+        </div>
+    </form>
+</section>
+
+

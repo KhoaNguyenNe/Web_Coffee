@@ -1,0 +1,310 @@
+@model WebBanCaPhe.Areas.NhanVienGiaoHang.Models.DonHangGiaoHangVM
+@{
+    ViewData["Title"] = "ChiTietDonHang";
+    Layout = "~/Areas/NhanVienGiaoHang/Views/_LayoutNVGH.cshtml";
+}
+
+<div class="product-page">
+    <div class="container">
+        <div class="product-container">
+            <!-- Breadcrumbs -->
+            <div class="product-container" style = "margin-bottom: 10px">
+                <ul class="breadcrumbs">
+                    <li>
+                         <a asp-area="NhanVienGiaoHang" asp-controller="Home" asp-action="Index" class="breadcrumbs__link">Danh sách đơn hàng
+                             <img src="~/assets/icons/arrow-right.svg" alt="" />
+                         </a>
+                         
+                    </li>
+                    <li>
+                        <span class="breadcrumbs__link--current">Chi tiết đơn hàng #@Model.MaDonHang</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="row">
+                <div class="col-12 col-lg-8">
+                    <div class="prod-info">
+                        <h1 class="prod-info__heading">Đơn hàng #@Model.MaDonHang</h1>
+                        <div class="prod-info__card">
+                            <div class="prod-info__row">
+                                <span class="prod-info__label">Ngày đặt hàng:</span>
+                                <span class="prod-info__value">@Model.NgayDatHang?.ToString("dd/MM/yyyy")</span>
+                            </div>
+                            <div class="prod-info__row">
+                                <span class="prod-info__label">Trạng thái:</span>
+                                <span class="prod-info__value prod-info__status--@(Model.TinhTrangDh?.ToLower().Replace(" ", "-"))">@Model.TinhTrangDh</span>
+                            </div>
+                            <div class="prod-info__row">
+                                <span class="prod-info__label">Tiền sản phẩm:</span>
+                                <span class="prod-info__value">@Model.TienHang.ToString("N0") VNĐ</span>
+                            </div>
+                            <div class="prod-info__row">
+                                <span class="prod-info__label">Phí ship:</span>
+                                <span class="prod-info__value">@Model.TienShip.ToString("N0") VNĐ</span>
+                            </div>
+                            @if (Model.SoTienGiam > 0)
+                            {
+                                <div class="prod-info__row" style="color: #28a745;">
+                                    <span class="prod-info__label">Giảm giá:</span>
+                                    <span class="prod-info__value">-@Model.SoTienGiam.ToString("N0") VNĐ</span>
+                                </div>
+                            }
+                            <div class="prod-info__row" style="border-top: 2px solid var(--primary-color); padding-top: 15px; margin-top: 10px;">
+                                <span class="prod-info__label">Tổng tiền:</span>
+                                <span class="prod-info__value">@Model.TongTienSauGiam.ToString("N0") VNĐ</span>
+                            </div>
+                        </div>
+
+                        <h2 class="prod-info__heading">Thông tin khách hàng</h2>
+                        <div class="prod-info__card">
+                            <div class="prod-info__row">
+                                <span class="prod-info__label">Tên khách hàng:</span>
+                                <span class="prod-info__value">@Model.TenKhachHang</span>
+                            </div>
+                            <div class="prod-info__row">
+                                <span class="prod-info__label">Số điện thoại:</span>
+                                <span class="prod-info__value">@Model.SoDienThoai</span>
+                            </div>
+                        </div>
+
+                        <h2 class="prod-info__heading">Thông tin giao hàng</h2>
+                        <div class="prod-info__card">
+                            <div class="prod-info__row">
+                                <span class="prod-info__label">Người nhận:</span>
+                                <span class="prod-info__value">@Model.TenNguoiNhan</span>
+                            </div>
+                            <div class="prod-info__row">
+                                <span class="prod-info__label">Số điện thoại người nhận:</span>
+                                <span class="prod-info__value">@Model.SoDienThoaiNguoiNhan</span>
+                            </div>
+                            <div class="prod-info__row">
+                                <span class="prod-info__label">Địa chỉ giao hàng:</span>
+                                <span class="prod-info__value">@Model.DiaChiGiaoHang</span>
+                            </div>
+                        </div>
+
+                        <h2 class="prod-info__heading">Chi tiết sản phẩm</h2>
+                        <div class="cart-info__list">
+                            @foreach (var chiTiet in Model.ChiTietDonHangs)
+                            {
+                                <div class="cart-item">
+                                    <div class="cart-item__thumb">
+                                        @if (chiTiet.ImageData != null)
+                                        {
+                                            <img src="data:image/jpeg;base64,@Convert.ToBase64String(chiTiet.ImageData)" 
+                                                 alt="@chiTiet.TenSanPham" class="cart-item__img">
+                                        }
+                                        else
+                                        {
+                                            <img src="~/assets/img/product/item-1.png" alt="No image" class="cart-item__img">
+                                        }
+                                    </div>
+
+                                    <div class="cart-item__content">
+                                        <div class="cart-item__content-left">
+                                            <h3 class="cart-item__title">@chiTiet.TenSanPham</h3>
+                                            <div class="cart-item__details">
+                                                <div>
+                                                    <span class="cart-item__detail-label">Đơn giá:</span>
+                                                    <span class="cart-item__detail-value">@chiTiet.DonGia?.ToString("N0") VNĐ</span>
+                                                </div>
+                                                <div>
+                                                    <span class="cart-item__detail-label">Số lượng:</span>
+                                                    <span class="cart-item__detail-value">@chiTiet.SoLuong</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="cart-item__content-right">
+                                            <div class="cart-item__total-price">
+                                                @chiTiet.ThanhTien.ToString("N0") VNĐ
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-4">
+                    <div class="prod-props">
+                        <div class="prod-prop">
+                            <div class="prod-prop__content">
+                                <h3 class="prod-prop__title">Ngày đặt hàng</h3>
+                                <p class="prod-prop__desc">@Model.NgayDatHang?.ToString("dd/MM/yyyy")</p>
+                            </div>
+                        </div>
+
+                        <div class="prod-prop">
+                            <div class="prod-prop__content">
+                                <h3 class="prod-prop__title">Tổng tiền</h3>
+                                <p class="prod-prop__desc">@Model.TongTienSauGiam.ToString("N0") VNĐ</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="prod-info__actions">
+                        @if (Model.TinhTrangDh == "Chưa giao")
+                        {
+                            <form method="post" asp-area="NhanVienGiaoHang" asp-controller="Home" asp-action="NhanGiaoHang" class="prod-info__form">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@Model.MaDonHang" />
+                                <button type="submit" class="btn btn--primary prod-info__btn" 
+                                        onclick="return confirm('Bạn có chắc chắn muốn nhận giao đơn hàng này?')">
+                                    Nhận giao hàng
+                                </button>
+                            </form>
+                        }
+                        else if (Model.TinhTrangDh == "Đang giao")
+                        {
+                            <form method="post" asp-area="NhanVienGiaoHang" asp-controller="Home" asp-action="HoanThanhGiaoHang" class="prod-info__form">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@Model.MaDonHang" />
+                                <button type="submit" class="btn btn--primary prod-info__btn" 
+                                        onclick="return confirm('Bạn có chắc chắn đã hoàn thành giao hàng?')">
+                                    Hoàn thành giao hàng
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <div class="message message--success">
+                                <p>Đơn hàng đã được giao thành công!</p>
+                            </div>
+                        }
+
+                        <a asp-area="NhanVienGiaoHang" asp-controller="Home" asp-action="Index" class="btn btn--outline prod-info__btn" style="margin-top: 20px">
+                            Quay lại danh sách
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.prod-info__card {
+    background: var(--product-detail-bg);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.prod-info__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.prod-info__row:last-child {
+    border-bottom: none;
+}
+
+.prod-info__label {
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.prod-info__value {
+    color: var(--text-color);
+}
+
+.prod-info__status--chưa-giao {
+    color: #ffc107;
+    font-weight: 500;
+}
+
+.prod-info__status--đang-giao {
+    color: #007bff;
+    font-weight: 500;
+}
+
+.prod-info__status--đã-giao {
+    color: #28a745;
+    font-weight: 500;
+}
+
+.prod-info__total-price {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.prod-info__actions {
+    margin-top: 30px;
+}
+
+.prod-info__form {
+    margin-bottom: 15px;
+}
+
+.prod-info__btn {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.cart-item__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.cart-item__price-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.cart-item__status {
+    background: var(--primary-color);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 1.2rem;
+}
+
+.cart-item__details {
+    margin-top: 8px;
+}
+
+.cart-item__detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.cart-item__detail-row:last-child {
+    margin-bottom: 0;
+}
+
+.cart-item__detail-label {
+    font-size: 1.3rem;
+    color: #666;
+    font-weight: 500;
+}
+
+.cart-item__detail-value {
+    font-size: 1.3rem;
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+.cart-item__quantity {
+    background: var(--primary-color);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    min-width: 30px;
+    text-align: center;
+}
+</style>

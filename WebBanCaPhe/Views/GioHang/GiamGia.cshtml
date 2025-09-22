@@ -1,0 +1,136 @@
+﻿@model IEnumerable<WebBanCaPhe.ViewModels.PhieuGiamGiaVM>
+@{
+    ViewData["Title"] = "GiamGia";
+    Layout = "_LayoutGioHang";
+}
+
+@section BreadcrumbGiamGia {
+        <!-- Breadcrumbs -->
+        <div class="checkout-container">
+            <ul class="breadcrumbs">
+                    <li>
+                    <a href="~/" class="breadcrumbs__link">
+                        Trang chủ
+                        <img src="~/assets/icons/arrow-right.svg" alt="" />
+                    </a>
+                </li>
+                <li>
+                    <a asp-area="" asp-action="Index" class="breadcrumbs__link">
+                        Giỏ hàng
+                        <img src="~/assets/icons/arrow-right.svg" alt="" />
+                    </a>
+                </li>
+                <li>
+                    <a asp-area="" asp-action="Ship" class="breadcrumbs__link">
+                        Điền địa chỉ giao hàng
+                        <img src="~/assets/icons/arrow-right.svg" alt="" />
+                    </a>
+                </li>
+                <li>
+                    <a href="#!" class="breadcrumbs__link breadcrumbs__link--current">Chọn mã giảm giá</a>
+                </li>
+            </ul>
+        </div>
+}
+
+<!-- MAIN -->
+<div class="cart-info">
+    <div class="cart-info__top">
+        <h2 class="cart-info__heading cart-info__heading--lv2">
+            1. Thông tin đặt hàng
+        </h2>
+    </div>
+    <div class="cart-info__separate"></div>
+
+    
+    @if(ViewBag.DiaChiDaChon != null)
+    {
+        <article class="payment-item">
+        <div class="payment-item__info">
+            <h3 class="payment-item__title">@ViewBag.DiaChiDaChon.tenNguoiNhan</h3>
+            <p class="payment-item__desc">@ViewBag.DiaChiDaChon.diaChi</p>
+        </div>
+    </article>
+    }
+
+    
+    <article class="payment-item">
+        <div class="payment-item__info">
+            <h3 class="payment-item__title">Chi tiết sản phẩm</h3>
+            <p class="payment-item__desc">@ViewBag.soLuongSPMua sản phẩm</p>
+        </div>
+        <a asp-area="" asp-action="Index" class="payment-item__detail">Xem chi tiết</a>
+    </article>
+</div>
+
+<div class="cart-info">
+    <div class="cart-info__top">
+        <h2 class="cart-info__heading cart-info__heading--lv2">2. Giảm giá</h2>
+        <a asp-action="boChonGiamGia" asp-area="" id="remove-all-giamgia" class="cart-info__edit-btn">
+            <img class="icon" src="~/assets/icons/trash.svg" alt="" />
+            Bỏ chọn
+        </a>
+    </div>
+    <div class="cart-info__separate"></div>
+
+    <!-- Phieu giam gia  -->
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var item in Model)
+        {
+        <form asp-action="chonPhieuGiamGia" asp-area="">
+                <article class="payment-item payment-item--pointer">
+                    <div class="payment-item__content">
+                        <div class="payment-item__info">
+                            <h3 class="payment-item__title">@item.TenPgg</h3>
+                            <p class="payment-item__desc payment-item__desc--low">
+                                        Đơn tối thiểu: @item.DonToiThieu.ToString("N0") VNĐ
+                            </p>
+                            <p class="payment-item__desc payment-item__desc--low">
+                                    Giảm tối đa: @item.GiamToiDa.ToString("N0") VNĐ
+                            </p>
+                            <p class="payment-item__desc payment-item__desc--low">
+                                Thời gian: Từ @item.NgayBatDau đến @item.NgayHetHan
+                            </p>
+                            <p class="payment-item__desc payment-item__desc--low" style="color: #28a745; font-weight: 500;">
+                                Số lượng còn lại: @item.SoLuong phiếu
+                            </p>
+                        </div>
+
+                        <span class="cart-info__checkbox payment-item__checkbox">
+                            <input
+                                type="radio"
+                                name="delivery-method"
+                                class="cart-info__checkbox-input payment-item__checkbox-input"
+                                @(ViewBag.phieuGGDaChon != null && (int)ViewBag.phieuGGDaChon == item.MaPgg ? "checked" : "") 
+                                onchange="this.form.submit()"
+                            />
+                            @if (item.kieuGiam == "Giảm giá trực tiếp")
+                            {
+                                <span class="payment-item__cost">@item.MucGiam.ToString("N0") VNĐ</span>
+                            }
+                            else
+                            {
+                                <span class="payment-item__cost">@item.MucGiam%</span>
+                            }
+                        </span>
+                    </div>
+                </article>
+                <input type="hidden" name="MaPgg" value="@item.MaPgg"/>
+                <input type="hidden" name="TenPgg" value="@item.TenPgg"/>
+                <input type="hidden" name="NgayBatDau" value="@item.NgayBatDau"/>
+                <input type="hidden" name="NgayHetHan" value="@item.NgayHetHan"/>
+                <input type="hidden" name="MucGiam" value="@item.MucGiam"/>
+                <input type="hidden" name="kieuGiam" value="@item.kieuGiam"/>
+                <input type="hidden" name="GiamToiDa" value="@item.GiamToiDa"/>
+                <input type="hidden" name="DonToiThieu" value="@item.DonToiThieu"/>
+            </form>
+        }
+    }
+</div>
+
+@section ThanhToanBtn {
+    <a asp-action="ThanhToanVNPay" asp-controller="GioHang" asp-area="" class="cart-info__next-btn btn btn--primary btn--rounded">
+        Tiến hành thanh toán bằng VNPay
+    </a>
+}

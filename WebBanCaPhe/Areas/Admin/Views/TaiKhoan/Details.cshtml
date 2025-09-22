@@ -1,0 +1,191 @@
+@using WebBanCaPhe.Helpers
+@model WebBanCaPhe.Areas.Admin.Models.TaiKhoanVM
+@{
+    Layout = "~/Areas/Admin/Views/_LayoutAdmin.cshtml";
+    ViewData["Title"] = "Details";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="cart-info">
+                <div class="cart-info__top">
+                    <h3 class="cart-info__heading">Chi tiết tài khoản</h3>
+                    <a asp-action="Index" class="btn btn--text">
+                        Quay lại
+                    </a>
+                </div>
+                
+                <div class="cart-info__form">
+                    <div class="form__row">
+                        <div class="form__group">
+                            <div class="text-center" style="margin-bottom: 30px;">
+                                @if (!string.IsNullOrEmpty(Model.AvatarBase64))
+                                {
+                                    <img src="data:image/jpeg;base64,@Model.AvatarBase64" 
+                                         class="cart-item__thumb" width="120" height="120" 
+                                         alt="Avatar" style="border-radius: 50%; object-fit: cover;">
+                                }
+                                else
+                                {
+                                    <div class="cart-item__thumb d-flex align-items-center justify-content-center" 
+                                         style="width: 120px; height: 120px; border-radius: 50%; background: var(--cate-item-bg); margin: 0 auto;">
+                                    </div>
+                                }
+                                <h4 style="margin-top: 20px; margin-bottom: 8px;">@Model.TenNguoiDung</h4>
+                                <p style="color: var(--form-placeholder-color);">@Model.Email</p>
+                            </div>
+                        </div>
+                    </div>
+                        
+                    <div class="form__row">
+                        <div class="form__group">
+                            <label class="form__label--small" style="font-weight: 600;">Mã người dùng:</label>
+                            <div>
+                                <span class="form__input">@Model.MaNguoiDung</span>
+                            </div>
+                        </div>
+                        
+                        <div class="form__group">
+                            <label class="form__label--small" style="font-weight: 600;">Tên người dùng:</label>
+                            <div>
+                                <span class="form__input">@Model.TenNguoiDung</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form__row">
+                        <div class="form__group">
+                            <label class="form__label--small" style="font-weight: 600;">Email:</label>
+                            <div>
+                                <span class="form__input">@Model.Email</span>
+                            </div>
+                        </div>
+                        
+                        <div class="form__group">
+                            <label class="form__label--small" style="font-weight: 600;">Số điện thoại:</label>
+                            <div>
+                                <span class="form__input">@(Model.SoDienThoai ?? "Chưa cập nhật")</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form__row">
+                        <div class="form__group">
+                            @{
+                                var roleColors = RoleStyleHelper.GetRoleColors(Model.TenVaiTro);
+                            }
+                            <label class="form__label--small" style="font-weight: 600;">Vai trò:</label>
+                            <div>
+                                <span class="form__tag" style="background: @roleColors.BackgroundRgba; color: @roleColors.TextColorHex;">@Model.TenVaiTro</span>
+                            </div>
+                        </div>
+                        
+                        <div class="form__group">
+                            <label class="form__label--small" style="font-weight: 600;">Trạng thái:</label>
+                            <div>
+                                @if (Model.HieuLuc == true)
+                                {
+                                    <span class="form__tag" style="background: rgba(39, 243, 117, 0.2); color: #67b044;">Hoạt động</span>
+                                }
+                                else
+                                {
+                                    <span class="form__tag" style="background: rgba(237, 67, 55, 0.2); color: #ed4337;">Khóa</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="cart-info__bottom">
+                        <div class="d-flex" style="gap: 20px; justify-content: flex-end; flex-wrap: wrap;">
+                            <a asp-action="Edit" asp-route-id="@Model.MaNguoiDung" class="btn btn--primary">
+                                Chỉnh sửa
+                            </a>
+                            <button type="button" class="btn btn--outline js-toggle" toggle-target="#resetPasswordModal">
+                                Reset mật khẩu
+                            </button>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Reset Password -->
+<div class="modal hide" id="resetPasswordModal">
+    <div class="modal__overlay js-toggle" toggle-target="#resetPasswordModal"></div>
+    <div class="modal__content modal--small">
+        <div class="modal__close js-toggle" toggle-target="#resetPasswordModal">&times;</div>
+        <h3 class="modal__heading" id="resetPasswordModalLabel">Reset mật khẩu</h3>
+        <form method="post" asp-action="ResetPassword" asp-route-id="@Model.MaNguoiDung">
+            @Html.AntiForgeryToken()
+            <div class="modal__body">
+                <div class="message" style="border: 1px solid #ffb700; background: rgba(255, 183, 0, 0.1); color: #ffb700; margin-bottom: 20px;">
+                    <i class="fas fa-exclamation-triangle" style="margin-right: 8px;"></i>
+                    <strong>Cảnh báo:</strong> Hành động này sẽ thay đổi mật khẩu của tài khoản <strong>@Model.Email</strong>.
+                </div>
+                <div class="form__group">
+                    <label for="newPassword" class="form__label--small">Mật khẩu mới <span style="color: #ed4337;">*</span></label>
+                    <div class="form__text-input">
+                        <input type="password" class="form__input" id="newPassword" name="newPassword"
+                               placeholder="Nhập mật khẩu mới (ít nhất 6 ký tự)" required minlength="6">
+                    </div>
+                    <div class="form__error" style="color: var(--form-placeholder-color); font-size: 1.4rem;">Mật khẩu phải có ít nhất 6 ký tự.</div>
+                </div>
+                <div class="form__group">
+                    <label for="confirmPassword" class="form__label--small">Xác nhận mật khẩu <span style="color: #ed4337;">*</span></label>
+                    <div class="form__text-input">
+                        <input type="password" class="form__input" id="confirmPassword"
+                               placeholder="Nhập lại mật khẩu mới" required>
+                    </div>
+                </div>
+            </div>
+            <div class="modal__bottom">
+                <button type="button" class="btn btn--text js-toggle" toggle-target="#resetPasswordModal">Hủy</button>
+                <button type="submit" class="btn btn--danger" onclick="return validatePassword()">
+                    <i class="fas fa-key"></i> Reset mật khẩu
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Thông báo -->
+@if (TempData["SuccessMessage"] != null)
+{
+        <div class="message message--success" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; max-width: 400px;">
+            <i class="fas fa-check-circle" style="margin-right: 8px;"></i>
+            <strong>Thành công:</strong> @TempData["SuccessMessage"]
+        </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+        <div class="message" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; max-width: 400px; border: 1px solid #ed4337; background: rgba(237, 67, 55, 0.2); color: #ed4337;">
+            <i class="fas fa-exclamation-circle" style="margin-right: 8px;"></i>
+            <strong>Lỗi:</strong> @TempData["ErrorMessage"]
+        </div>
+}
+
+
+
+<script>
+function validatePassword() {
+    var password = document.getElementById('newPassword').value;
+    var confirmPassword = document.getElementById('confirmPassword').value;
+
+    if (password !== confirmPassword) {
+        alert('Mật khẩu xác nhận không khớp!');
+        return false;
+    }
+
+    if (password.length < 6) {
+        alert('Mật khẩu phải có ít nhất 6 ký tự!');
+        return false;
+    }
+
+    return confirm('Bạn có chắc chắn muốn reset mật khẩu cho tài khoản này?');
+}
+</script>

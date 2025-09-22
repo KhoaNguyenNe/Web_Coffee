@@ -1,0 +1,40 @@
+@{
+    ViewData["Title"] = "ThanhToan";
+    Layout = "_LayoutUser";
+}
+
+<div class="checkout-container">
+    <div class="payment-result">
+        @if (TempData["Success"] != null)
+        {
+            <div class="payment-success">
+                <h2 class="payment-success__title">Thanh toán thành công!</h2>
+                <p class="payment-success__message">@TempData["Success"]</p>
+                <div class="payment-success__actions">
+                    <a href="~/" class="btn btn--primary btn--rounded">Tiếp tục mua sắm</a>
+                    <a asp-action="Index" asp-controller="DonHang" asp-area="" class="btn btn--outline btn--rounded">Xem đơn hàng</a>
+                </div>
+            </div>
+        }
+        else if (TempData["Error"] != null)
+        {
+            <div class="payment-error">
+                <h2 class="payment-error__title">Thanh toán thất bại!</h2>
+                <p class="payment-error__message">@TempData["Error"]</p>
+                <div class="payment-error__actions">
+                    <a href="~/GioHang" class="btn btn--primary btn--rounded">Thử lại</a>
+                    <a href="~/" class="btn btn--outline btn--rounded">Về trang chủ</a>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="payment-loading">
+                <div class="payment-loading__spinner"></div>
+                <h2 class="payment-loading__title">Đang xử lý thanh toán...</h2>
+                <p class="payment-loading__message">Vui lòng chờ trong giây lát</p>
+            </div>
+        }
+    </div>
+</div>
+

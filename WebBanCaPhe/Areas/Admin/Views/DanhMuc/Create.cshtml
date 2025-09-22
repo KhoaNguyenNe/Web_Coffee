@@ -1,0 +1,62 @@
+@{
+    Layout = "~/Areas/Admin/Views/_LayoutDM.cshtml";
+    ViewData["Title"] = "Create";
+}
+
+@section BreadcrumbThemDM {
+    <!-- Breadcrumbs -->
+    <div class="checkout-container">
+        <ul class="breadcrumbs">
+            <li>
+                <a asp-area="Admin" asp-controller="Home" asp-action="Index" class="breadcrumbs__link">
+                    Admin
+                    <img src="~/assets/icons/arrow-right.svg" alt="" />
+                </a>
+            </li>
+            <li>
+                <a asp-area="Admin" asp-controller="SanPham" asp-action="Index" class="breadcrumbs__link">
+                    Danh mục
+                    <img src="~/assets/icons/arrow-right.svg" alt="" />
+                </a>
+            </li>
+            <li>
+                    <a href="#!" class="breadcrumbs__link breadcrumbs__link--current">Thêm mới</a>
+            </li>
+        </ul>
+    </div>
+}
+
+<section class="container home__container">
+    <h2 class="home__heading">Thêm danh mục</h2>
+
+    <form class="form" asp-area="Admin" asp-controller="DanhMuc" asp-action="Create" method="post" enctype="multipart/form-data">
+        <div class="form__group">
+            <label class="form__label">Tên danh mục</label>
+            <div class="form__text-input">
+                <input name="tenDanhMuc" class="form__input" placeholder="Nhập tên danh mục" />
+            </div>
+        </div>
+
+        <div class="form__group">
+            <label class="form__label">Mô tả</label>
+            <div class="form__text-area">
+                <textarea name="moTa" class="form__text-area-input" rows="4" placeholder="Mô tả danh mục"></textarea>
+            </div>
+        </div>
+
+        <div class="form__group">
+            <label class="form__label">Ảnh</label>
+            <div class="">
+                <input type="file" name="image" class="form__input" accept="image/*" />
+            </div>
+        </div>
+
+        <div class="form__group" style="display:flex; gap:10px; justify-content:flex-end;">
+            <a class="btn btn--outline" asp-area="Admin" asp-controller="DanhMuc" asp-action="Index">Hủy</a>
+            <button type="submit" class="btn btn--primary">Lưu</button>
+        </div>
+    </form>
+</section>
+
+
+

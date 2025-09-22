@@ -1,0 +1,69 @@
+﻿
+@{
+    ViewData["Title"] = "_LayoutProfile";
+    Layout = "_LayoutUser";
+}
+
+<!-- MAIN -->
+<main class="profile">
+    <div class="container">
+        <!-- Profile content -->
+        <div class="profile-container">
+            <div class="row gy-md-3">
+                <div class="col-3 col-xl-4 col-lg-5 col-md-12">
+                    <aside class="profile__sidebar">
+                        <!-- User -->
+                        <div class="profile-user">
+                            @await Component.InvokeAsync("Avatar", new { className = "profile-user__avatar" })
+
+                            @{
+                                var name = User.FindFirst(System.Security.Claims.ClaimTypes.Name)?.Value;
+                                var email = User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value;
+                            }
+                            @if (!string.IsNullOrEmpty(name))
+                            {
+                                    <p class="user-menu__name" style="margin-top: 5px">@name</p>
+
+                            }
+                            else
+                            {
+                                    <p class="user-menu__name" style="margin-top: 5px">@email</p>
+                            }
+                        </div>
+
+                        
+                        <div class="profile-menu">
+                            <h3 class="profile-menu__title">Tài khoản</h3>
+                            <ul class="profile-menu__list">
+                                <li>
+                                    <a asp-action="EditProfile" asp-controller="Profile" asp-area="" class="profile-menu__link">
+                                        <span class="profile-menu__icon">
+                                            <img src="./assets/icons/profile.svg" alt="" class="icon" />
+                                        </span>
+                                        Thông tin tài khoản
+                                    </a>
+                                </li>
+                                <li>
+                                    <a asp-action="Index" asp-controller="DonHang" asp-area="" class="profile-menu__link">
+                                        <span class="profile-menu__icon">
+                                            <img src="./assets/icons/buy.svg" alt="" class="icon" />
+                                        </span>
+                                        Thông tin đơn hàng
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </aside>
+                </div>
+                <div class="col-9 col-xl-8 col-lg-7 col-md-12">
+                    <div class="cart-info">
+                        <div class="row gy-3">
+                            @RenderBody()
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+

@@ -1,0 +1,124 @@
+@model WebBanCaPhe.Areas.Admin.Models.KhuyenMaiVM
+@{
+    Layout = "~/Areas/Admin/Views/_LayoutAdmin.cshtml";
+    ViewData["Title"] = "Edit";
+    var kieuGiams = ViewBag.KieuGiams as List<WebBanCaPhe.Data.KieuGiam>;
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="cart-info">
+                <div class="cart-info__top">
+                    <h3 class="cart-info__heading">Chỉnh sửa khuyến mãi</h3>
+                    <a asp-action="Index" class="btn btn--text">
+                        <i class="fas fa-arrow-left"></i> Quay lại
+                    </a>
+                </div>
+                
+                <div class="cart-info__form">
+                    <form asp-action="Edit" method="post">
+                        <input asp-for="MaPgg" type="hidden" />
+                        <div asp-validation-summary="ModelOnly" class="message" style="border: 1px solid #ed4337; background: rgba(237, 67, 55, 0.2); color: #ed4337;"></div>
+                        
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label asp-for="TenPgg" class="form__label--small">Tên khuyến mãi <span style="color: #ed4337;">*</span></label>
+                                <div class="form__text-input">
+                                    <input asp-for="TenPgg" class="form__input" placeholder="Nhập tên khuyến mãi" />
+                                </div>
+                                <span asp-validation-for="TenPgg" class="form__error"></span>
+                            </div>
+                            
+                            <div class="form__group">
+                                <label asp-for="MaKieuGiam" class="form__label--small">Kiểu giảm <span style="color: #ed4337;">*</span></label>
+                                <div class="dropdown-wrapper">
+                                    <select asp-for="MaKieuGiam" class="form__input dropdown-select">
+                                        <option value="">-- Chọn kiểu giảm --</option>
+                                        @if (kieuGiams != null)
+                                        {
+                                            @foreach (var kg in kieuGiams)
+                                            {
+                                                <option value="@kg.MaKieuGiam" selected="@(Model.MaKieuGiam == kg.MaKieuGiam)">@kg.TenKieuGiam</option>
+                                            }
+                                        }
+                                    </select>
+                                </div>
+                                <span asp-validation-for="MaKieuGiam" class="form__error"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label asp-for="NgayBatDau" class="form__label--small">Ngày bắt đầu</label>
+                                <div class="form__text-input">
+                                    <input asp-for="NgayBatDau" type="date" class="form__input" />
+                                </div>
+                                <span asp-validation-for="NgayBatDau" class="form__error"></span>
+                            </div>
+                            
+                            <div class="form__group">
+                                <label asp-for="NgayHetHan" class="form__label--small">Ngày hết hạn</label>
+                                <div class="form__text-input">
+                                    <input asp-for="NgayHetHan" type="date" class="form__input" />
+                                </div>
+                                <span asp-validation-for="NgayHetHan" class="form__error"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label asp-for="MucGiam" class="form__label--small">Mức giảm <span style="color: #ed4337;">*</span></label>
+                                <div class="form__text-input">
+                                    <input asp-for="MucGiam" type="number" step="0.01" class="form__input" placeholder="Nhập mức giảm" />
+                                </div>
+                                <span asp-validation-for="MucGiam" class="form__error"></span>
+                            </div>
+                            
+                            <div class="form__group">
+                                <label asp-for="SoLuong" class="form__label--small">Số lượng</label>
+                                <div class="form__text-input">
+                                    <input asp-for="SoLuong" type="number" class="form__input" placeholder="Nhập số lượng" />
+                                </div>
+                                <span asp-validation-for="SoLuong" class="form__error"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label asp-for="DonToiThieu" class="form__label--small">Đơn tối thiểu</label>
+                                <div class="form__text-input">
+                                    <input asp-for="DonToiThieu" type="number" step="0.01" class="form__input" placeholder="Nhập đơn tối thiểu" />
+                                </div>
+                                <span asp-validation-for="DonToiThieu" class="form__error"></span>
+                            </div>
+                            
+                            <div class="form__group">
+                                <label asp-for="GiamToiDa" class="form__label--small">Giảm tối đa</label>
+                                <div class="form__text-input">
+                                    <input asp-for="GiamToiDa" type="number" step="0.01" class="form__input" placeholder="Nhập giảm tối đa" />
+                                </div>
+                                <span asp-validation-for="GiamToiDa" class="form__error"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="cart-info__bottom">
+                            <div class="d-flex" style="gap: 20px; justify-content: flex-end;">
+                                <a asp-action="Index" class="btn btn--text">
+                                    <i class="fas fa-times"></i> Hủy
+                                </a>
+                                <button type="submit" class="btn btn--primary">
+                                    <i class="fas fa-save"></i> Cập nhật khuyến mãi
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

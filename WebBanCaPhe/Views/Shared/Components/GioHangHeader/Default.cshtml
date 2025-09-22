@@ -1,0 +1,92 @@
+﻿@model WebBanCaPhe.ViewModels.GioHangHeaderVM;
+
+@{
+    ViewData["Title"] = "Default";
+}
+
+<button class="top-act__btn" >
+    <img src="~/assets/icons/buy.svg" alt="" class="icon top-act__icon" />
+    <span class="top-act__title" style="margin-top: 5px" id="cart-count">@Model.soLuong</span>
+</button>
+
+<div class="act-dropdown">
+    <div class="act-dropdown__inner">
+        <img src="~/assets/icons/arrow-up.png" alt="" class="act-dropdown__arrow" />
+        <div class="act-dropdown__top">
+            <h2 class="act-dropdown__title">Bạn đang có @Model.soLuong sản phẩm </h2>
+            <a asp-action="xemGioHang" asp-controller="GioHang" asp-area="" class="act-dropdown__view-all">See All</a>
+        </div>
+        <div class="row row-cols-3 gx-2 act-dropdown__list">
+            <!-- Cart preview item -->
+            @foreach(var item in Model.gioHangVM)
+            {
+                <div class="col">
+                    <article class="cart-preview-item">
+                        <div class="cart-preview-item__img-wrap">
+                            @if(item.imageData != null)
+                            {
+                                var base64 = Convert.ToBase64String(item.imageData);
+                                <img
+                                src="data:png/image;base64,@base64"
+                                alt="@item.tenSanPham"
+                                class="cart-preview-item__thumb"
+                            />
+                            }
+                            else
+                            {
+                                <img
+                                src="~/assets/img/product/item-1.png"
+                                alt=""
+                                class="cart-preview-item__thumb"
+                            />                                
+                            }
+
+                        </div>
+                        <h3 class="cart-preview-item__title">@item.tenSanPham</h3>
+                        <p class="cart-preview-item__price">@item.thanhTien</p>
+                    </article>
+                </div>
+            }
+            
+
+            
+        </div>
+        <div class="act-dropdown__bottom">
+            <div class="act-dropdown__row">
+                <span class="act-dropdown__label">Số tiền</span>
+                <span class="act-dropdown__value">@Model.tongTien.ToString("N0") VNĐ</span>
+            </div>
+            <div class="act-dropdown__row">
+                <span class="act-dropdown__label">Phí ship</span>
+                <span class="act-dropdown__value">@ViewBag.tienShip.ToString("N0") VNĐ</span>
+            </div>
+			@if (ViewBag.soTienGiam != null && (double)ViewBag.soTienGiam > 0)
+			{
+				<div class="act-dropdown__row" style="color: #28a745;">
+					<span class="act-dropdown__label">Giảm giá</span>
+					<span class="act-dropdown__value">-@ViewBag.soTienGiam.ToString("N0") VNĐ</span>
+				</div>
+			}
+            <div class="act-dropdown__row act-dropdown__row--bold">
+                <span class="act-dropdown__label">Tổng tiền</span>
+				@if (ViewBag.soTienGiam != null && (double)ViewBag.soTienGiam > 0)
+				{
+					<span class="act-dropdown__value">@ViewBag.tongTienSauGiam.ToString("N0") VNĐ</span>
+				}
+				else
+				{
+					<span class="act-dropdown__value">@((Model.tongTien + ViewBag.tienShip).ToString("N0")) VNĐ</span>
+				}
+            </div>
+        </div>
+        <div class="act-dropdown__checkout">
+            <a
+                asp-action="xemGioHang" asp-controller="GioHang" asp-area=""
+                class="btn btn--primary btn--rounded act-dropdown__checkout-btn"
+            >
+                Check Out All
+            </a>
+        </div>
+    </div>
+</div>
+

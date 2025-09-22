@@ -1,0 +1,124 @@
+@model WebBanCaPhe.Areas.Admin.Models.KhuyenMaiVM
+@{
+    Layout = "~/Areas/Admin/Views/_LayoutAdmin.cshtml";
+    ViewData["Title"] = "Details";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="cart-info">
+                <div class="cart-info__top">
+                    <h3 class="cart-info__heading">Chi tiết khuyến mãi</h3>
+                    <a asp-action="Index" class="btn btn--text">
+                        <i class="fas fa-arrow-left"></i> Quay lại
+                    </a>
+                </div>
+                
+                <div class="cart-info__form">
+                    <div class="form__row">
+                        <div class="form__group">
+                            <label class="form__label--small">Mã khuyến mãi</label>
+                            <div class="form__text-input">
+                                <input type="text" class="form__input" value="@Model.MaPgg" readonly />
+                            </div>
+                        </div>
+                        
+                        <div class="form__group">
+                            <label class="form__label--small">Tên khuyến mãi</label>
+                            <div class="form__text-input">
+                                <input type="text" class="form__input" value="@Model.TenPgg" readonly />
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form__row">
+                        <div class="form__group">
+                            <label class="form__label--small">Kiểu giảm</label>
+                            <div class="form__text-input">
+                                <input type="text" class="form__input" value="@Model.TenKieuGiam" readonly />
+                            </div>
+                        </div>
+                        
+                        <div class="form__group">
+                            <label class="form__label--small">Mức giảm</label>
+                            <div class="form__text-input">
+                                <input type="text" class="form__input" value="@Model.MucGiam" readonly />
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form__row">
+                        <div class="form__group">
+                            <label class="form__label--small">Ngày bắt đầu</label>
+                            <div class="form__text-input">
+                                <input type="text" class="form__input" value="@(Model.NgayBatDau?.ToString("dd/MM/yyyy"))" readonly />
+                            </div>
+                        </div>
+                        
+                        <div class="form__group">
+                            <label class="form__label--small">Ngày hết hạn</label>
+                            <div class="form__text-input">
+                                <input type="text" class="form__input" value="@(Model.NgayHetHan?.ToString("dd/MM/yyyy"))" readonly />
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form__row">
+                        <div class="form__group">
+                            <label class="form__label--small">Số lượng</label>
+                            <div class="form__text-input">
+                                <input type="text" class="form__input" value="@Model.SoLuong" readonly />
+                            </div>
+                        </div>
+                        
+                        <div class="form__group">
+                            <label class="form__label--small">Đơn tối thiểu</label>
+                            <div class="form__text-input">
+                                <input type="text" class="form__input" value="@Model.DonToiThieu" readonly />
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form__row">
+                        <div class="form__group">
+                            <label class="form__label--small">Giảm tối đa</label>
+                            <div class="form__text-input">
+                                <input type="text" class="form__input" value="@Model.GiamToiDa" readonly />
+                            </div>
+                        </div>
+                        
+                        <div class="form__group">
+                            <label class="form__label--small">Trạng thái</label>
+                            <div class="form__text-input">
+                                @if (Model.NgayHetHan.HasValue && Model.NgayHetHan.Value < DateTime.Now)
+                                {
+                                    <input type="text" class="form__input" value="Hết hạn" readonly style="color: #ed4337;" />
+                                }
+                                else if (Model.NgayBatDau.HasValue && Model.NgayBatDau.Value > DateTime.Now)
+                                {
+                                    <input type="text" class="form__input" value="Chưa bắt đầu" readonly style="color: #ffc107;" />
+                                }
+                                else
+                                {
+                                    <input type="text" class="form__input" value="Đang hoạt động" readonly style="color: #67b044;" />
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="cart-info__bottom">
+                        <div class="d-flex" style="gap: 20px; justify-content: flex-end;">
+                            <a asp-action="Index" class="btn btn--text">
+                                <i class="fas fa-arrow-left"></i> Quay lại
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@Model.MaPgg" class="btn btn--primary">
+                                <i class="fas fa-edit"></i> Chỉnh sửa
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

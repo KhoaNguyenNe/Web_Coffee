@@ -1,0 +1,179 @@
+@model IEnumerable<WebBanCaPhe.Areas.Admin.Models.KhuyenMaiVM>
+@{
+    Layout = "~/Areas/Admin/Views/_LayoutAdmin.cshtml";
+    ViewData["Title"] = "Index";
+    var searchParams = ViewBag.SearchParams as dynamic;
+    var kieuGiams = ViewBag.KieuGiams as List<WebBanCaPhe.Data.KieuGiam>;
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="cart-info">
+                <div class="cart-info__top">
+                    <h3 class="cart-info__heading">Quản lý khuyến mãi</h3>
+                    <div class="d-flex" style="gap: 20px;">
+                        <!-- Tìm kiếm nhanh theo tên -->
+                        <form method="get" asp-action="Search" class="d-flex">
+                            <div class="form__text-input" style="width: 250px;">
+                                <input type="text" name="tenPgg" class="form__input" 
+                                       placeholder="Tìm kiếm theo tên khuyến mãi...">
+                            </div>
+                            <button type="submit" class="btn btn--primary" style="margin-left: 10px; display: flex; align-items: center; justify-content: center; min-width: 40px; height: 48px;">
+                                Tìm kiếm
+                            </button>
+                        </form>
+                        <a asp-action="Create" class="btn btn--primary" style="display: flex; align-items: center; gap: 8px;">
+                            Thêm khuyến mãi
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Bộ lọc tìm kiếm -->
+                <div class="cart-info__form">
+                    <form method="get" class="form__row">
+                        <div class="form__group">
+                            <label for="tenPgg" class="form__label--small">Tên khuyến mãi</label>
+                            <div class="form__text-input">
+                                <input type="text" class="form__input" id="tenPgg" name="tenPgg" 
+                                       value="@searchParams?.tenPgg" placeholder="Nhập tên khuyến mãi...">
+                            </div>
+                        </div>
+                        <div class="form__group">
+                            <label for="maKieuGiam" class="form__label--small">Kiểu giảm</label>
+                            <div class="dropdown-wrapper">
+                                <select class="form__input dropdown-select" id="maKieuGiam" name="maKieuGiam">
+                                    <option value="">Tất cả</option>
+                                    @if (kieuGiams != null)
+                                    {
+                                        @foreach (var kg in kieuGiams)
+                                        {
+                                            <option value="@kg.MaKieuGiam" 
+                                                    selected="@(searchParams?.maKieuGiam == kg.MaKieuGiam)">
+                                                @kg.TenKieuGiam
+                                            </option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form__group">
+                            <label for="ngayBatDau" class="form__label--small">Từ ngày</label>
+                            <div class="form__text-input">
+                                <input type="date" class="form__input" id="ngayBatDau" name="ngayBatDau" 
+                                       value="@(searchParams?.ngayBatDau?.ToString("yyyy-MM-dd"))">
+                            </div>
+                        </div>
+                        <div class="form__group">
+                            <label for="ngayHetHan" class="form__label--small">Đến ngày</label>
+                            <div class="form__text-input">
+                                <input type="date" class="form__input" id="ngayHetHan" name="ngayHetHan" 
+                                       value="@(searchParams?.ngayHetHan?.ToString("yyyy-MM-dd"))">
+                            </div>
+                        </div>
+                        <div class="form__group d-flex" style="align-items: flex-end; gap: 10px;">
+                            <button type="submit" class="btn btn--primary" style="display: flex; align-items: center; gap: 8px;">
+                                Tìm kiếm
+                            </button>
+                            <a asp-action="Index" class="btn btn--outline" style="display: flex; align-items: center; gap: 8px;">
+                                Làm mới
+                            </a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Bảng danh sách khuyến mãi -->
+                <div class="cart-info__list">
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <div class="cart-item">
+                                <div class="cart-item__content">
+                                    <div class="cart-item__content-left">
+                                        <div class="d-flex align-items-center" style="gap: 16px;">
+                                            <div class="cart-item__thumb d-flex align-items-center justify-content-center" 
+                                                 style="width: 60px; height: 60px; border-radius: 8px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-weight: bold; font-size: 18px;">
+                                                KM
+                                            </div>
+                                            <div>
+                                                <div class="cart-item__title">@item.TenPgg</div>
+                                                <div class="cart-item__price-wrap">
+                                                    ID: @item.MaPgg | @item.TenKieuGiam
+                                                </div>
+                                                <div class="cart-item__ctrl-wrap">
+                                                    <span class="form__tag" style="background: rgba(102, 126, 234, 0.2); color: #667eea; font-weight: 500;">@item.TenKieuGiam</span>
+                                                    @if (item.NgayHetHan.HasValue && item.NgayHetHan.Value < DateTime.Now)
+                                                    {
+                                                        <span class="form__tag" style="background: rgba(237, 67, 55, 0.2); color: #ed4337;">Hết hạn</span>
+                                                    }
+                                                    else if (item.NgayBatDau.HasValue && item.NgayBatDau.Value > DateTime.Now)
+                                                    {
+                                                        <span class="form__tag" style="background: rgba(255, 193, 7, 0.2); color: #ffc107;">Chưa bắt đầu</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="form__tag" style="background: rgba(39, 243, 117, 0.2); color: #67b044;">Đang hoạt động</span>
+                                                    }
+                                                </div>
+                                                <div class="cart-item__price-wrap" style="font-size: 12px; color: var(--form-placeholder-color); margin-top: 4px;">
+                                                    @if (item.NgayBatDau.HasValue)
+                                                    {
+                                                        <span>Từ: @item.NgayBatDau.Value.ToString("dd/MM/yyyy")</span>
+                                                    }
+                                                    @if (item.NgayHetHan.HasValue)
+                                                    {
+                                                        <span> - Đến: @item.NgayHetHan.Value.ToString("dd/MM/yyyy")</span>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="cart-item__content-right">
+                                        <div class="cart-item__ctrl" style="display: flex; gap: 8px; align-items: center;">
+                                            <a asp-action="Details" asp-route-id="@item.MaPgg" 
+                                               class="btn btn--small btn--outline" title="Xem chi tiết" style="min-width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                                <span class="fas fa-eye">Xem chi tiết</span>
+                                            </a>
+                                            <a asp-action="Edit" asp-route-id="@item.MaPgg" 
+                                               class="btn btn--small btn--primary" title="Chỉnh sửa" style="min-width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                                <span class="fas fa-edit">Chỉnh sửa</span>
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@item.MaPgg" 
+                                               class="btn btn--small btn--danger" title="Xóa" style="min-width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                                <span class="fas fa-trash">Xóa</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-content" style="text-align: center; padding: 40px; color: var(--form-placeholder-color);">
+                            <br>Không có dữ liệu
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Thông báo -->
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="message message--success" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; max-width: 400px;">
+        <i class="fas fa-check-circle" style="margin-right: 8px;"></i>
+        <strong>Thành công:</strong> @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="message" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; max-width: 400px; border: 1px solid #ed4337; background: rgba(237, 67, 55, 0.2); color: #ed4337;">
+        <i class="fas fa-exclamation-circle" style="margin-right: 8px;"></i>
+        <strong>Lỗi:</strong> @TempData["ErrorMessage"]
+    </div>
+}

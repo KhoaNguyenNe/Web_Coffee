@@ -1,0 +1,167 @@
+﻿@{
+    //Chỉ định phần RenderBody của LayoutUser sẽ render các tp ở đây
+    Layout = "_LayoutUser";
+
+    var tenDanhMucDangChon = ViewBag.TenDanhMuc;
+}
+
+<!-- Slideshow -->
+<div class="home__container">
+    <div class="slideshow">
+        <div class="slideshow__inner">
+            <div class="slideshow__item">
+                <a href="#!" class="slideshow__link">
+                    <picture>
+                        <source
+                            media="(max-width: 767.98px)"
+                            srcset="~/assets/img/slideshow/item-1-md.png"
+                        />
+                        <img src="~/assets/img/slideshow/item-1.png" alt="" class="slideshow__img" />
+
+                </a>                    </picture>
+            </div>
+        </div>
+
+        <div class="slideshow__page">
+            <span class="slideshow__num">1</span>
+            <span class="slideshow__slider"></span>
+            <span class="slideshow__num">5</span>
+        </div>
+    </div>
+</div>
+
+<!-- Danh mục sản phẩm -->
+<section class="home__container">
+    <div class="home__row">
+        <h2 class="home__heading">Danh mục</h2>
+    </div>
+    @await Component.InvokeAsync("MenuDanhMuc")
+</section>
+
+<!-- Các sản phẩm -->
+<section class="home__container">
+    <div class="home__row">
+        <h2 class="home__heading">Các sản phẩm</h2>
+        <div class="filter-wrap">
+        <button class="filter-btn js-toggle" toggle-target="#home-filter">
+            Tìm kiếm
+            <img src="~/assets/icons/filter.svg" alt="" class="filter-btn__icon icon" />
+        </button>
+
+        <div id="home-filter" class="filter hide">
+            <img src="~/assets/icons/arrow-up.png" alt="" class="filter__arrow" />
+            <h3 class="filter__heading">Tìm kiếm</h3>
+            <form asp-action="TimKiem" asp-controller="SanPham" asp-area="" method="get" class="filter__form form">
+            <div class="filter__row filter__content">
+                <!-- Filter column 1 -->
+                <div class="filter__col">
+                    <label for="" class="form__label">Theo giá</label>
+                    <div class="filter__form-group">
+                        <div
+                            id="price-slider"
+                            class="filter__form-slider"
+                            data-max-price="@ViewBag.MaxGiaSanPham"
+                            style="--min-value: 0%; --max-value: 100%"
+                        ></div>
+                    </div>
+                    <div class="filter__form-group filter__form-group--inline">
+                        <div>
+                            <label for="" class="form__label form__label--small"> Tối thiểu </label>
+                            <div class="filter__form-text-input filter__form-text-input--small">
+                                <input
+                                    type="text"
+                                    name="giaCanTim_min"
+                                    id="minPriceInput"
+                                    class="filter__form-input"
+                                    value="@Context.Request.Query["giaCanTim_min"] ?? "0₫""
+                                />
+                            </div>
+                        </div>
+                        <div>
+                            <label for="" class="form__label form__label--small"> Tối đa </label>
+                            <div class="filter__form-text-input filter__form-text-input--small">
+                                <input
+                                    type="text"
+                                    name="giaCanTim_max"
+                                    id="maxPriceInput"
+                                    class="filter__form-input"
+                                    value="@Context.Request.Query["giaCanTim_max"] ?? ((ViewBag.MaxGiaSanPham ?? 0).ToString("N0"))"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter__separate"></div>
+
+                <!-- Filter column 2 -->
+                <div class="filter__col">
+                    <label for="" class="form__label">Theo danh mục</label>
+                    <div class="filter__form-group">
+                            <div class="filter__form-text-input">  
+                                <!-- Đặt "name = tenDanhMuc" để truyền dữ liệu này qua controller -->
+                                <input
+                                        type="search"
+                                        name="tenDanhMuc"
+                                        id=""
+                                        placeholder="Tìm kiếm theo danh mục"
+                                        value="@(tenDanhMucDangChon != null ? tenDanhMucDangChon : "")"
+                                    class="filter__form-input"
+                                />
+                                <img
+                                src="~/assets/icons/search.svg"
+                                alt=""
+                                class="filter__form-input-icon icon"
+                                />
+                        </div>
+                    </div>
+                    <div class="filter__form-group">
+                    </div>
+                </div>
+
+                <div class="filter__separate"></div>
+
+                <!-- Filter column 3 -->
+                <div class="filter__col">
+                    <label for="" class="form__label">Theo tên</label>
+                    <div class="filter__form-group">
+                            <div class="filter__form-text-input">  
+                                <!-- Đặt "name = tenSanPham" để truyền dữ liệu này qua controller -->
+                                <input
+                                        type="search"
+                                        name="tenSanPham"
+                                        id=""
+                                        placeholder="Tìm kiếm theo tên sản phẩm"
+                                        class="filter__form-input"
+                                />
+                                <img
+                                src="~/assets/icons/search.svg"
+                                alt=""
+                                class="filter__form-input-icon icon"
+                                />
+                        </div>
+                    </div>
+                    <div class="filter__form-group">
+                    </div>
+                </div>
+            </div>
+            <div class="filter__row filter__footer">
+                <button class="btn btn--text filter__cancel js-toggle" toggle-target="#home-filter">
+                    Hủy
+                </button>
+                <button
+                    type="submit"
+                    class="btn btn--primary filter__submit"
+                >
+                    Tìm
+                </button>
+            </div>
+        </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Sản phẩm -->
+    @RenderBody()
+</section>

@@ -1,0 +1,139 @@
+@model IEnumerable<WebBanCaPhe.Areas.Admin.Models.DonHangAdminVM>
+@{
+    Layout = "~/Areas/Admin/Views/_LayoutAdmin.cshtml";
+    ViewData["Title"] = "Index";
+    var searchParams = ViewBag.SearchParams as dynamic;
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="cart-info">
+                <div class="cart-info__top">
+                    <h3 class="cart-info__heading">Quản lý đơn hàng</h3>
+                </div>
+
+                <div class="cart-info__form">
+                    <form method="get" class="form__row">
+                        <div class="form__group">
+                            <label class="form__label--small">Từ khóa</label>
+                            <div class="form__text-input">
+                                <input type="text" class="form__input" name="tuKhoa" value="@searchParams?.tuKhoa" placeholder="ID, tên, email khách hàng...">
+                            </div>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label--small">Từ ngày</label>
+                            <div class="form__text-input">
+                                <input type="date" class="form__input" name="tuNgay" value="@searchParams?.tuNgay">
+                            </div>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label--small">Đến ngày</label>
+                            <div class="form__text-input">
+                                <input type="date" class="form__input" name="denNgay" value="@searchParams?.denNgay">
+                            </div>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label--small">Trạng thái TT</label>
+                            <div class="dropdown-wrapper">
+                                <select class="form__input dropdown-select" name="daThanhToan">
+                                    <option value="">Tất cả</option>
+                                    <option value="true" selected="@(searchParams?.daThanhToan == true)">Đã thanh toán</option>
+                                    <option value="false" selected="@(searchParams?.daThanhToan == false)">Chưa thanh toán</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form__group">
+                            <label class="form__label--small">Tình trạng đơn</label>
+                            <div class="form__text-input">
+                                <input type="text" class="form__input" name="tinhTrang" value="@searchParams?.tinhTrang" placeholder="VD: Hủy đơn, Đang giao...">
+                            </div>
+                        </div>
+                        <div class="form__group d-flex" style="align-items: flex-end; gap: 10px;">
+                            <button class="btn btn--primary" type="submit">Tìm kiếm</button>
+                            <a asp-action="Index" class="btn btn--outline">Làm mới</a>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="cart-info__list">
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <div class="cart-item">
+                                <div class="cart-item__content">
+                                    <div class="cart-item__content-left">
+                                        <div>
+                                            <div class="cart-item__title">ĐH #@item.MaDonHang - @item.TinhTrangDh</div>
+                                            <div class="cart-item__price-wrap">
+                                                Ngày đặt: @(item.NgayDatHang?.ToDateTime(TimeOnly.MinValue).ToString("dd/MM/yyyy"))
+                                                | KH: @item.TenKhachHang (@item.Email)
+                                            </div>
+                                            <div class="cart-item__ctrl-wrap">
+                                                @if (item.TrangThaiThanhToan == true)
+                                                {
+                                                    <span class="form__tag" style="background: rgba(39, 243, 117, 0.2); color: #67b044;">Đã thanh toán</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="form__tag" style="background: rgba(237, 67, 55, 0.2); color: #ed4337;">Chưa thanh toán</span>
+                                                }
+                                                <span class="form__tag">Tổng: @(item.TongTien ?? 0).ToString("N0") VNĐ</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="cart-item__content-right">
+                                        <div class="cart-item__ctrl" style="display: flex; gap: 8px; align-items: center;">
+                                            <a asp-action="Details" asp-route-id="@item.MaDonHang" class="btn btn--small btn--outline">Xem chi tiết</a>
+                                            @{
+                                                // Kiểm tra xem đơn hàng có thể hủy không
+                                                bool coTheHuy = true;
+                                                
+                                                // Kiểm tra trạng thái đơn hàng
+                                                if (item.TinhTrangDh == "Đã giao" || item.TinhTrangDh == "Hoàn thành" || item.TinhTrangDh == "Hủy đơn")
+                                                {
+                                                    coTheHuy = false;
+                                                }
+                                            }
+                                            
+                                            @if (coTheHuy)
+                                            {
+                                                <form method="post" asp-action="Huy" asp-route-id="@item.MaDonHang" onsubmit="return confirm('Hủy đơn này?')">
+                                                    @Html.AntiForgeryToken()
+                                                    <button type="submit" class="btn btn--small btn--danger">Hủy đơn</button>
+                                                </form>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-content" style="text-align: center; padding: 40px; color: var(--form-placeholder-color);">
+                            <br>Không có dữ liệu
+                        </div>
+                    }
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="message message--success" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; max-width: 400px;">
+        <strong>Thành công:</strong> @TempData["SuccessMessage"]
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="message" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; max-width: 400px; border: 1px solid #ed4337; background: rgba(237, 67, 55, 0.2); color: #ed4337;">
+        <strong>Lỗi:</strong> @TempData["ErrorMessage"]
+    </div>
+}
+
+

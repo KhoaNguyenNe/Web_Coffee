@@ -1,0 +1,58 @@
+﻿@model WebBanCaPhe.ViewModels.DangNhapVM;
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="auth__content">
+    <div class="auth__content-inner">
+        <a href="~/" class="logo">
+            <img src="~/assets/icons/logo.svg" alt="grocerymart" class="logo__img" />
+            <h2 class="logo__title">Coffee</h2>
+        </a>
+        <h1 class="auth__heading">Trang đăng nhập</h1>
+        <form asp-action="Index" asp-area="" asp-route-returnUrl="@ViewBag.returnUrl" class="form auth__form">
+            <div class="form__group">
+                <div class="form__text-input">
+                    <input
+                        type="email"
+                        placeholder="Email"
+                        class="form__input"
+                        autofocus
+                        required
+                        asp-for="email"
+                    />
+                    <img src="~/assets/icons/message.svg" alt="" class="form__input-icon" />
+                    <img src="~/assets/icons/form-error.svg" alt="" class="form__input-icon-error" />
+                </div>
+                <span class="form__error" asp-validation-for="email"></span>
+            </div>
+            <div class="form__group">
+                <div class="form__text-input">
+                    <input
+                        type="password"
+                        placeholder="Password"
+                        class="form__input"
+                        required
+                        asp-for="password"
+                    />
+                    <img src="~/assets/icons/lock.svg" alt="" class="form__input-icon" />
+                    <img src="~/assets/icons/form-error.svg" alt="" class="form__input-icon-error" />
+                </div>
+                <span class="form__error" asp-validation-for="password"></span>
+            </div>
+            <div class="form__group auth__btn-group">
+                <button class="btn btn--primary auth__btn form__submit-btn">Đăng nhập</button>
+            </div>
+        </form>
+
+        <p class="auth__text">
+            Bạn chưa có tài khoản?
+            <a asp-area="" asp-action="Index" asp-controller="DangKy" class="auth__link auth__text-link">Đăng ký</a>
+        </p>
+    </div>
+</div>
+
+<partial name="_ValidationScriptsPartial" />
+<script>
+    window.dispatchEvent(new Event("template-loaded"));
+</script>

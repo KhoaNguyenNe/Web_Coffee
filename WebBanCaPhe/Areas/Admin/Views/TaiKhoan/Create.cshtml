@@ -1,0 +1,107 @@
+@model WebBanCaPhe.Areas.Admin.Models.TaiKhoanVM
+@{
+    Layout = "~/Areas/Admin/Views/_LayoutAdmin.cshtml";
+    ViewData["Title"] = "Create";
+    var vaiTros = ViewBag.VaiTros as List<WebBanCaPhe.Data.VaiTro>;
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="cart-info">
+                <div class="cart-info__top">
+                    <h3 class="cart-info__heading">Thêm tài khoản mới</h3>
+                    <a asp-action="Index" class="btn btn--text">
+                        <i class="fas fa-arrow-left"></i> Quay lại
+                    </a>
+                </div>
+                
+                <div class="cart-info__form">
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="message" style="border: 1px solid #ed4337; background: rgba(237, 67, 55, 0.2); color: #ed4337;"></div>
+                        
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label asp-for="TenNguoiDung" class="form__label--small">Tên người dùng <span style="color: #ed4337;">*</span></label>
+                                <div class="form__text-input">
+                                    <input asp-for="TenNguoiDung" class="form__input" placeholder="Nhập tên người dùng" />
+                                </div>
+                                <span asp-validation-for="TenNguoiDung" class="form__error"></span>
+                            </div>
+                            
+                            <div class="form__group">
+                                <label asp-for="Email" class="form__label--small">Email <span style="color: #ed4337;">*</span></label>
+                                <div class="form__text-input">
+                                    <input asp-for="Email" type="email" class="form__input" placeholder="Nhập email" />
+                                </div>
+                                <span asp-validation-for="Email" class="form__error"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label asp-for="MatKhau" class="form__label--small">Mật khẩu <span style="color: #ed4337;">*</span></label>
+                                <div class="form__text-input">
+                                    <input asp-for="MatKhau" type="password" class="form__input" placeholder="Nhập mật khẩu" />
+                                </div>
+                                <span asp-validation-for="MatKhau" class="form__error"></span>
+                            </div>
+                            
+                            <div class="form__group">
+                                <label asp-for="SoDienThoai" class="form__label--small">Số điện thoại</label>
+                                <div class="form__text-input">
+                                    <input asp-for="SoDienThoai" class="form__input" placeholder="Nhập số điện thoại" />
+                                </div>
+                                <span asp-validation-for="SoDienThoai" class="form__error"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form__row">
+                            <div class="form__group">
+                                <label asp-for="MaVaiTro" class="form__label--small">Vai trò <span style="color: #ed4337;">*</span></label>
+                                <div class="dropdown-wrapper">
+                                    <select asp-for="MaVaiTro" class="form__input dropdown-select">
+                                        <option value="">-- Chọn vai trò --</option>
+                                        @if (vaiTros != null)
+                                        {
+                                            @foreach (var vt in vaiTros)
+                                            {
+                                                <option value="@vt.MaVaiTro">@vt.TenVaiTro</option>
+                                            }
+                                        }
+                                    </select>
+                                </div>
+                                <span asp-validation-for="MaVaiTro" class="form__error"></span>
+                            </div>
+                            
+                            <div class="form__group">
+                                <div>
+                                    <input asp-for="HieuLuc" type="checkbox" />
+                                    <label asp-for="HieuLuc" class="form__checkbox-label">
+                                        Tài khoản hoạt động
+                                    </label>
+                                </div>
+                                <span asp-validation-for="HieuLuc" class="form__error"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="cart-info__bottom">
+                            <div class="d-flex" style="gap: 20px; justify-content: flex-end;">
+                                <a asp-action="Index" class="btn btn--text">
+                                    Hủy
+                                </a>
+                                <button type="submit" class="btn btn--primary">
+                                    Tạo tài khoản
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

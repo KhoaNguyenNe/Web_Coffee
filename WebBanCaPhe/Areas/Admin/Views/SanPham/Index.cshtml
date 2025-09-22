@@ -1,0 +1,67 @@
+@model IEnumerable<WebBanCaPhe.ViewModels.SanPhamVM>
+@{
+    Layout = "~/Areas/Admin/Views/_LayoutSP.cshtml";
+    ViewData["Title"] = "Index";
+}
+
+@section BreadcrumbQLSP {
+     <div class="checkout-container">
+         <div class="breadcrumbs" style="justify-content: space-between; width: 100%;">
+             <span>Tổng số sản phẩm: @Model.Count()</span>
+             <a class="btn btn--primary" asp-area="Admin" asp-controller="SanPham" asp-action="Create">Thêm sản phẩm</a>
+            <form asp-area="Admin" asp-controller="SanPham" asp-action="Index" class="d-flex" style="gap: 10px;">
+                <input type="text" name="tenSP" value="@ViewBag.tenSP" class="footer__input" placeholder="Tìm theo tên..." />
+                 <button class="btn btn--primary" type="submit">Tìm</button>
+             </form>
+         </div>
+     </div>
+}
+
+<section class="container home__container">
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success" role="alert">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger" role="alert">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+    <div class="row row-cols-4 g-3">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <article class="product-card">
+                    <div class="product-card__img-wrap">
+                        @if (item.imageData != null)
+                        {
+                            var base64 = Convert.ToBase64String(item.imageData);
+                            <img src="data:image/*;base64,@base64" alt="@item.tenSP" class="product-card__thumb"/>
+                        }
+                    </div>
+                    <h3 class="product-card__title">
+                            <span>@item.tenSP</span>
+                    </h3>
+                    <p class="product-card__brand">@item.tenDanhMucChuaSP</p>
+                    <div class="product-card__row">
+                            <span class="product-card__price">@item.donGia.ToString("N0") VNĐ</span>
+                        <img src="~/assets/icons/star.svg" alt="" class="product-card__star" />
+                        <span class="product-card__score">@item.danhGia</span>
+                    </div>
+                    <div class="product-card__row" style="margin-top:12px">
+                        <a class="btn btn--outline" asp-area="Admin" asp-controller="SanPham" asp-action="Edit" asp-route-id="@item.maSP">Sửa</a>
+                        <a class="btn btn--danger" asp-area="Admin" asp-controller="SanPham" asp-action="Delete" asp-route-id="@item.maSP">Xoá</a>
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+</section>
+
+
+
+
+

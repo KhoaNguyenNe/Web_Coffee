@@ -1,0 +1,71 @@
+@model WebBanCaPhe.ViewModels.DanhMucVM
+@{
+    Layout = "~/Areas/Admin/Views/_LayoutDM.cshtml";
+    ViewData["Title"] = "Delete";
+}
+
+@section BreadcrumbXoaDM {
+        <!-- Breadcrumbs -->
+        <div class="checkout-container">
+            <ul class="breadcrumbs">
+                <li>
+                    <a asp-area="Admin" asp-controller="Home" asp-action="Index" class="breadcrumbs__link">
+                        Admin
+                        <img src="~/assets/icons/arrow-right.svg" alt="" />
+                    </a>
+                </li>
+                <li>
+                    <a asp-area="Admin" asp-controller="SanPham" asp-action="Index" class="breadcrumbs__link">
+                        Danh mục
+                        <img src="~/assets/icons/arrow-right.svg" alt="" />
+                    </a>
+                </li>
+                <li>
+                        <a href="#!" class="breadcrumbs__link breadcrumbs__link--current">Xoá</a>
+                </li>
+            </ul>
+        </div>
+}
+
+<section class="container home__container">
+    <h2 class="home__heading">Xoá danh mục</h2>
+
+    <div class="message" style="background:#fff3cd;border:1px solid #ffeeba;">
+        Bạn có chắc chắn muốn xoá danh mục này?
+    </div>
+
+    <div class="row g-3" style="margin-top:20px">
+         <div class="col-4">
+            <div class="product-card">
+                <div class="product-card__img-wrap">
+                    @if (Model.imageData != null && Model.imageData.Length > 0)
+                    {
+                        var base64 = Convert.ToBase64String(ViewBag.Images);
+                        <img src="data:image/*;base64,@base64" alt="@Model.tenDanhMuc" class="product-card__thumb"/>    
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-8">
+            <div class="form__group">
+                <div class="form__text-input">
+                    <b>Mã danh mục:</b>&nbsp; @Model.maDanhMuc
+                </div>
+            </div>
+            <div class="form__group">
+                <div class="form__text-input">
+                    <b>Tên danh mục:</b>&nbsp; @Model.tenDanhMuc
+                </div>
+            </div>
+
+            <form asp-area="Admin" asp-controller="DanhMuc" asp-action="Delete" method="post" class="form__group" style="display:flex; gap:10px;">
+                <input type="hidden" name="id" value="@Model.maDanhMuc" />
+                <a class="btn btn--outline" asp-area="Admin" asp-controller="DanhMuc" asp-action="Index">Hủy</a>
+                <button type="submit" class="btn btn--danger">Xoá</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+
+
